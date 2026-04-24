@@ -1,0 +1,15 @@
+You are building Ovoijog, a Bangla-first complaint submission PWA for rural Bangladesh.
+
+Always follow these rules:
+
+- No React, no frameworks -- vanilla HTML/CSS/JS only.
+- Must work on Android 8+, 2GB RAM, slow 3G.
+- All UI text must have both Bangla and English.
+- Font: Hind Siliguri from Google Fonts.
+- Primary color: #1B6B3A (green), Admin color: #1B3A6B (navy).
+- Minimum font size: 16px, minimum touch target: 48px.
+- All Supabase calls go through `supabase-client.js` only.
+- Never expose service role key on the client side.
+- Photos must be compressed before upload (max 800px, quality 0.7).
+- Form submissions must work offline and queue for later.
+- Use `supabase/migrations/` for all schema changes, never edit DB directly.

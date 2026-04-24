@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অভিযোগ · Ovoijog UI Prototype</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1B6B3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="অভিযোগ">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231B6B3A'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='34' fill='white'%3E%E0%A6%85%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --green:#1B6B3A;--green-dark:#134f2b;--green-mid:#236b42;--green-light:#E8F5EE;--green-xlight:#F0FAF4;
+  --gold:#F0A500;--gold-light:#FFF8E7;--gold-dark:#c48400;
+  --navy:#1B3A6B;--navy-dark:#0f2450;--navy-light:#E6EDF8;
+  --bg:#FAFAF8;--card:#FFFFFF;
+  --text:#1C1C1E;--text2:#6B6B6B;--text3:#ABABAB;
+  --border:#EBEBEB;--border2:#D8D8D8;
+  --red:#D32F2F;--red-light:#FFEBEE;
+  --blue:#1565C0;--blue-light:#E3F0FF;
+  --orange:#E67E00;--orange-light:#FFF3E0;
+  --shadow:0 2px 12px rgba(0,0,0,0.08);
+  --shadow-md:0 4px 24px rgba(0,0,0,0.12);
+  --r-sm:8px;--r:12px;--r-lg:16px;--r-xl:20px;--r-full:100px;
+}
+
+body{font-family:'Hind Siliguri',sans-serif;background:#111;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 16px 40px;color:var(--text);}
+
+/* Outer UI */
+.outer-header{width:100%;max-width:1140px;display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+.outer-logo{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;letter-spacing:-0.5px;}
+.outer-logo span{color:var(--gold);}
+.mode-toggle{display:flex;background:rgba(255,255,255,0.08);border-radius:var(--r-full);padding:3px;}
+.mode-btn{font-family:'Syne',sans-serif;font-size:12px;font-weight:600;padding:6px 18px;border-radius:var(--r-full);cursor:pointer;transition:all 0.2s;color:rgba(255,255,255,0.5);border:none;background:transparent;}
+.mode-btn.active{background:#fff;color:#111;}
+
+.prototype-wrap{display:flex;gap:28px;align-items:flex-start;width:100%;max-width:1140px;}
+
+/* Phone Frame */
+.phone-outer{flex-shrink:0;position:relative;}
+.phone-frame{width:340px;background:#1a1a1a;border-radius:48px;padding:10px;box-shadow:0 0 0 1px rgba(255,255,255,0.06), 0 30px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);}
+.phone-inner{background:var(--bg);border-radius:40px;overflow:hidden;position:relative;height:680px;}
+.phone-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#1a1a1a;border-radius:0 0 20px 20px;z-index:100;display:flex;align-items:center;justify-content:center;}
+.phone-notch::after{content:'';width:50px;height:5px;background:#111;border-radius:3px;}
+.status-bar{position:absolute;top:0;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 24px;z-index:99;font-size:12px;font-weight:600;}
+.status-time{color:#fff;font-size:14px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,0.2);}
+.status-icons{display:flex;gap:5px;align-items:center;}
+.status-bar.dark .status-time,.status-bar.dark .status-icons{filter:brightness(0);}
+.sicon{display:inline-block;font-size:11px;color:#fff;}
+
+/* Screens container */
+.screens-wrap{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;}
+.screen{position:absolute;inset:0;transform:translateX(100%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;overflow:hidden;}
+.screen.active{transform:translateX(0);}
+.screen.prev{transform:translateX(-30%);}
+
+/* ---- SCREEN 1: SPLASH ---- */
+#s-splash{background:var(--green);}
+.splash-bg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:40px 32px;position:relative;overflow:hidden;}
+.splash-ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,0.06);}
+.splash-ring.r1{width:360px;height:360px;top:-60px;left:-100px;}
+.splash-ring.r2{width:260px;height:260px;top:-20px;left:-50px;}
+.splash-ring.r3{width:480px;height:480px;bottom:-120px;right:-120px;}
+.splash-emblem{width:64px;height:64px;background:rgba(255,255,255,0.12);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:20px;border:1.5px solid rgba(255,255,255,0.2);}
+.splash-title{font-size:52px;font-weight:700;color:#fff;line-height:1;margin-bottom:8px;text-shadow:0 2px 20px rgba(0,0,0,0.2);}
+.splash-sub{font-size:12px;color:rgba(255,255,255,0.6);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:48px;}
+.splash-loader{width:48px;height:3px;background:rgba(255,255,255,0.15);border-radius:2px;overflow:hidden;}
+.splash-loader-fill{height:100%;width:0%;background:var(--gold);border-radius:2px;animation:load 2.5s ease-in-out forwards;}
+@keyframes load{0%{width:0%}100%{width:100%}}
+.splash-version{position:absolute;bottom:28px;font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:0.06em;}
+
+/* ---- SCREEN 2: LANGUAGE ---- */
+#s-lang{background:var(--bg);}
+.lang-header{background:var(--green);height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding-top:44px;}
+.lang-header-title{color:#fff;font-size:18px;font-weight:600;}
+.lang-header-sub{color:rgba(255,255,255,0.65);font-size:12px;}
+.lang-body{flex:1;display:flex;flex-direction:column;gap:12px;padding:24px 20px;margin-top:-16px;}
+.lang-card{background:var(--card);border-radius:var(--r-xl);padding:20px 24px;display:flex;align-items:center;gap:16px;border:2px solid var(--border);cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow);}
+.lang-card:hover,.lang-card.active{border-color:var(--green);background:var(--green-xlight);}
+.lang-flag{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--green-light);}
+.lang-text{flex:1;}
+.lang-name{font-size:24px;font-weight:700;color:var(--green);line-height:1.1;}
+.lang-hint{font-size:11px;color:var(--text3);margin-top:2px;}
+.lang-check{width:24px;height:24px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;opacity:0;transition:opacity 0.2s;}
+.lang-card.active .lang-check{opacity:1;}
+.lang-footer{padding:0 20px 28px;font-size:11px;color:var(--text3);text-align:center;}
+
+/* ---- ONBOARDING ---- */
+.ob-screen{background:var(--bg);flex:1;display:flex;flex-direction:column;}
+.ob-skip{position:absolute;top:52px;right:20px;font-size:12px;color:var(--text3);cursor:pointer;padding:4px 8px;z-index:10;}
+.ob-illustration{height:280px;display:flex;align-items:center;justify-content:center;padding:20px;padding-top:60px;}
+.ob-content{flex:1;padding:24px 28px 20px;}
+.ob-tag{font-size:11px;color:var(--green);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;}
+.ob-title{font-size:26px;font-weight:700;color:var(--text);line-height:1.25;margin-bottom:10px;}
+.ob-desc{font-size:14px;color:var(--text2);line-height:1.6;}
+.ob-dots{display:flex;gap:6px;align-items:center;justify-content:center;padding:16px 0 12px;}
+.ob-dot{width:8px;height:8px;border-radius:4px;background:var(--border2);transition:all 0.3s;}
+.ob-dot.active{width:24px;background:var(--green);}
+.ob-btn-row{padding:0 20px 28px;display:flex;gap:10px;}
+.btn-primary{background:var(--green);color:#fff;border-radius:var(--r-lg);padding:16px 24px;font-size:15px;font-weight:600;font-family:'Hind Siliguri',sans-serif;border:none;cursor:pointer;transition:all 0.2s;text-align:center;flex:1;}
+.btn-primary:hover{background:var(--green-dark);transform:translateY(-1px);}
+.btn-primary:active{transform:translateY(0) scale(0.98);}
+.btn-secondary{background:transparent;color:var(--green);border:1.5px solid var(--green);border-radius:var(--r-lg);padding:16px 24px;font-size:15px;font-weight:600;font-family:'Hind Siliguri',sans-serif;cursor:pointer;transition:all 0.2s;}
+
+/* ---- HOME ---- */
+#s-home{background:var(--bg);}
+.home-top{background:var(--green);padding:44px 20px 0;}
+.home-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.home-logo{font-size:20px;font-weight:700;color:#fff;letter-spacing:-0.3px;}
+.home-icons{display:flex;gap:12px;align-items:center;}
+.ticon{width:36px;height:36px;background:rgba(255,255,255,0.12);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.2s;}
+.ticon:hover{background:rgba(255,255,255,0.2);}
+.ticon svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;}
+.rep-banner{background:rgba(255,255,255,0.1);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:14px 16px;display:flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,0.15);border-bottom:none;margin:0 -0px;}
+.rep-avatar{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;flex-shrink:0;}
+.rep-info{flex:1;}
+.rep-name{font-size:14px;font-weight:600;color:#fff;}
+.rep-role{font-size:11px;color:rgba(255,255,255,0.7);}
+.rep-badge{background:rgba(255,255,255,0.2);border-radius:var(--r-full);padding:3px 8px;font-size:10px;color:rgba(255,255,255,0.9);font-weight:600;}
+.home-scroll{flex:1;overflow-y:auto;padding:0 16px 80px;}
+.home-scroll::-webkit-scrollbar{display:none;}
+.home-cta{background:var(--green);border-radius:var(--r-xl);padding:20px 20px;margin:16px 0;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 20px rgba(27,107,58,0.35);position:relative;overflow:hidden;}
+.home-cta::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:background 0.2s;}
+.home-cta:hover::after{background:rgba(255,255,255,0.08);}
+.home-cta:active{transform:scale(0.98);}
+.cta-icon-wrap{width:52px;height:52px;background:rgba(255,255,255,0.15);border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cta-icon-wrap svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.cta-text-wrap{flex:1;}
+.cta-main{font-size:20px;font-weight:700;color:#fff;display:block;line-height:1.1;}
+.cta-sub{font-size:12px;color:rgba(255,255,255,0.75);margin-top:3px;display:block;}
+.cta-arrow{color:rgba(255,255,255,0.6);font-size:22px;font-weight:300;}
+.section-head{font-size:13px;font-weight:600;color:var(--text2);margin:4px 0 10px;display:flex;align-items:center;justify-content:space-between;}
+.section-head a{font-size:12px;color:var(--green);cursor:pointer;}
+.complaint-card{background:var(--card);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:10px;border:1px solid var(--border);display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow);}
+.complaint-card:hover{box-shadow:var(--shadow-md);transform:translateY(-1px);}
+.cc-icon-wrap{width:40px;height:40px;border-radius:var(--r);background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.cc-body{flex:1;min-width:0;}
+.cc-cat{font-size:11px;color:var(--text2);margin-bottom:3px;}
+.cc-desc{font-size:14px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cc-meta{font-size:11px;color:var(--text3);margin-top:4px;}
+.status-chip{border-radius:var(--r-full);padding:4px 10px;font-size:11px;font-weight:600;white-space:nowrap;flex-shrink:0;}
+.chip-new{background:#F4F4F4;color:var(--text2);}
+.chip-prog{background:var(--blue-light);color:var(--blue);}
+.chip-done{background:var(--green-light);color:var(--green);}
+.chip-urgent{background:var(--red-light);color:var(--red);}
+.chip-action{background:var(--gold-light);color:var(--gold-dark);}
+.bottom-nav{position:absolute;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;padding-bottom:16px;}
+.bn-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 4px;cursor:pointer;}
+.bn-item svg{width:22px;height:22px;fill:none;stroke:var(--text3);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke 0.2s;}
+.bn-item.active svg{stroke:var(--green);}
+.bn-label{font-size:10px;color:var(--text3);transition:color 0.2s;}
+.bn-item.active .bn-label{color:var(--green);}
+.bn-dot{width:5px;height:5px;border-radius:50%;background:transparent;transition:background 0.2s;}
+.bn-item.active .bn-dot{background:var(--green);}
+
+/* ---- FORM SHARED ---- */
+.form-screen{background:var(--bg);}
+.form-header{background:var(--green);padding:44px 20px 16px;}
+.form-header.navy{background:var(--navy);}
+.back-btn{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,0.7);font-size:13px;cursor:pointer;margin-bottom:10px;}
+.back-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
+.form-title{font-size:18px;font-weight:700;color:#fff;margin-bottom:12px;}
+.form-step-label{font-size:11px;color:rgba(255,255,255,0.6);margin-bottom:6px;}
+.progress-row{display:flex;gap:4px;}
+.prog-seg{height:3px;flex:1;border-radius:2px;background:rgba(255,255,255,0.2);}
+.prog-seg.done{background:#fff;}
+.prog-seg.curr{background:var(--gold);}
+.form-body{flex:1;overflow-y:auto;padding:20px 20px 80px;}
+.form-body::-webkit-scrollbar{display:none;}
+.field-group{margin-bottom:18px;}
+.field-label{font-size:13px;font-weight:600;color:var(--text);margin-bottom:7px;display:flex;align-items:center;gap:6px;}
+.field-label svg{width:15px;height:15px;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;}
+.field-input{background:var(--card);border:1.5px solid var(--border2);border-radius:var(--r-lg);padding:14px 16px;font-size:15px;font-family:'Hind Siliguri',sans-serif;color:var(--text);width:100%;outline:none;transition:border-color 0.2s;}
+.field-input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(27,107,58,0.1);}
+.field-input.placeholder-style{color:var(--text3);}
+.field-select{appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;border:1.5px solid var(--border2);border-radius:var(--r-lg);padding:14px 40px 14px 16px;font-size:15px;font-family:'Hind Siliguri',sans-serif;color:var(--text);width:100%;}
+.field-select:focus{outline:none;border-color:var(--green);}
+.save-toggle{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;margin-top:4px;}
+.save-toggle-icon{width:22px;height:22px;border-radius:6px;background:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.save-toggle-icon svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;}
+.save-toggle-text{font-size:13px;color:var(--text);}
+.save-toggle-hint{font-size:11px;color:var(--text3);}
+.form-footer{position:absolute;bottom:0;left:0;right:0;padding:12px 20px 24px;background:var(--bg);border-top:1px solid var(--border);}
+.gps-btn{background:var(--green-light);border:1.5px solid var(--green);border-radius:var(--r-lg);padding:12px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;width:100%;margin-top:10px;}
+.gps-btn svg{width:16px;height:16px;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;flex-shrink:0;}
+.gps-text{font-size:13px;color:var(--green);font-weight:500;}
+.gps-sub{font-size:11px;color:var(--text3);}
+
+/* ---- CATEGORY GRID ---- */
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.cat-item{background:var(--card);border:2px solid var(--border);border-radius:var(--r-xl);padding:16px 12px 14px;text-align:center;cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow);}
+.cat-item:hover,.cat-item.selected{border-color:var(--green);background:var(--green-xlight);}
+.cat-item:active{transform:scale(0.96);}
+.cat-item-icon{font-size:28px;margin-bottom:8px;display:block;}
+.cat-item-name{font-size:13px;font-weight:600;color:var(--text);display:block;}
+.cat-item-en{font-size:10px;color:var(--text3);margin-top:2px;display:block;}
+.selected-indicator{display:none;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-size:10px;align-items:center;justify-content:center;margin:6px auto 0;}
+.cat-item.selected .selected-indicator{display:flex;}
+
+/* ---- PHOTO UPLOAD ---- */
+.photo-upload-area{background:var(--card);border:2px dashed var(--border2);border-radius:var(--r-xl);padding:28px 20px;text-align:center;cursor:pointer;transition:all 0.2s;margin-bottom:14px;}
+.photo-upload-area:hover{border-color:var(--green);background:var(--green-xlight);}
+.photo-icon{font-size:40px;margin-bottom:12px;}
+.photo-hint{font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px;}
+.photo-hint2{font-size:12px;color:var(--text3);}
+.photo-btns{display:flex;gap:10px;margin-bottom:16px;}
+.photo-btn{flex:1;background:var(--card);border:1.5px solid var(--green);border-radius:var(--r-lg);padding:13px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:all 0.2s;}
+.photo-btn:hover{background:var(--green-xlight);}
+.photo-btn svg{width:18px;height:18px;fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round;}
+.photo-btn-text{font-size:13px;font-weight:600;color:var(--green);}
+.photo-primary{background:var(--green);}
+.photo-primary .photo-btn-text{color:#fff;}
+.photo-primary svg{stroke:#fff;}
+.photo-primary:hover{background:var(--green-dark);}
+.photo-optional-label{font-size:11px;color:var(--text3);text-align:center;margin-bottom:10px;}
+.text-area{background:var(--card);border:1.5px solid var(--border2);border-radius:var(--r-lg);padding:14px 16px;font-size:14px;font-family:'Hind Siliguri',sans-serif;color:var(--text);width:100%;min-height:80px;resize:none;outline:none;transition:border-color 0.2s;}
+.text-area:focus{border-color:var(--green);}
+.text-area::placeholder{color:var(--text3);}
+.expand-more{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--green);cursor:pointer;padding:8px 0;}
+.expand-more svg{width:16px;height:16px;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;}
+
+/* ---- REVIEW ---- */
+#s-review{background:var(--bg);}
+.review-sections{padding:20px 20px 80px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;flex:1;}
+.review-sections::-webkit-scrollbar{display:none;}
+.review-card{background:var(--card);border-radius:var(--r-lg);border:1px solid var(--border);overflow:hidden;}
+.review-card-head{padding:12px 16px 10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;}
+.review-card-head svg{width:15px;height:15px;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;}
+.review-card-head-text{font-size:12px;font-weight:600;color:var(--text2);}
+.review-card-edit{margin-left:auto;font-size:12px;color:var(--green);cursor:pointer;}
+.review-card-body{padding:12px 16px 14px;}
+.review-val{font-size:15px;font-weight:600;color:var(--text);}
+.review-sub{font-size:12px;color:var(--text2);margin-top:3px;}
+.review-photo-thumb{width:56px;height:56px;background:var(--green-light);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:22px;}
+.review-no-photo{font-size:13px;color:var(--text3);}
+.review-footer{position:absolute;bottom:0;left:0;right:0;padding:10px 20px 24px;background:rgba(250,250,248,0.95);border-top:1px solid var(--border);display:flex;gap:10px;backdrop-filter:blur(8px);}
+.btn-outline{flex:1;background:transparent;color:var(--green);border:1.5px solid var(--green);border-radius:var(--r-lg);padding:15px;font-size:14px;font-weight:600;font-family:'Hind Siliguri',sans-serif;cursor:pointer;transition:all 0.2s;}
+.btn-submit{flex:2;background:var(--green);color:#fff;border:none;border-radius:var(--r-lg);padding:15px;font-size:15px;font-weight:700;font-family:'Hind Siliguri',sans-serif;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 16px rgba(27,107,58,0.3);}
+.btn-submit:hover{background:var(--green-dark);}
+.btn-submit:active{transform:scale(0.97);}
+
+/* ---- SUCCESS ---- */
+#s-success{background:#fff;}
+.success-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px 20px;gap:8px;}
+.success-check-wrap{width:80px;height:80px;border-radius:50%;background:var(--green-light);border:3px solid var(--green);display:flex;align-items:center;justify-content:center;margin-bottom:8px;animation:popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275);}
+@keyframes popIn{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+.success-check-wrap svg{width:36px;height:36px;fill:none;stroke:var(--green);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+.success-title{font-size:22px;font-weight:700;color:var(--green);text-align:center;}
+.success-sub{font-size:13px;color:var(--text2);text-align:center;margin-bottom:8px;}
+.tracking-card{background:var(--bg);border-radius:var(--r-xl);padding:18px 24px;text-align:center;width:100%;border:1px solid var(--border);margin-bottom:8px;}
+.tracking-label{font-size:11px;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px;}
+.tracking-id{font-size:24px;font-weight:700;color:var(--green);letter-spacing:0.04em;margin-bottom:6px;}
+.tracking-note{font-size:12px;color:var(--text3);}
+.success-steps{width:100%;display:flex;flex-direction:column;gap:10px;margin-bottom:8px;}
+.success-step{display:flex;gap:12px;align-items:flex-start;}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.step-text{font-size:13px;color:var(--text2);line-height:1.5;padding-top:2px;}
+.success-footer{padding:16px 24px 28px;width:100%;}
+
+/* ---- HISTORY ---- */
+#s-history{background:var(--bg);}
+.history-header{background:var(--green);padding:44px 20px 16px;}
+.history-title{font-size:20px;font-weight:700;color:#fff;margin-bottom:12px;}
+.filter-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;}
+.filter-chips::-webkit-scrollbar{display:none;}
+.fchip{background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8);border-radius:var(--r-full);padding:6px 14px;font-size:12px;font-weight:500;white-space:nowrap;cursor:pointer;border:1px solid rgba(255,255,255,0.2);transition:all 0.2s;}
+.fchip.active{background:#fff;color:var(--green);}
+.history-list{flex:1;overflow-y:auto;padding:14px 16px 80px;}
+.history-list::-webkit-scrollbar{display:none;}
+.hcard{background:var(--card);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:10px;border:1px solid var(--border);cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow);}
+.hcard:hover{box-shadow:var(--shadow-md);transform:translateY(-1px);}
+.hcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.hcard-cat{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:5px;}
+.hcard-desc{font-size:14px;font-weight:600;color:var(--text);}
+.hcard-meta{font-size:11px;color:var(--text3);display:flex;align-items:center;gap:8px;}
+.hcard-id{font-size:10px;color:var(--text3);background:var(--bg);padding:3px 8px;border-radius:var(--r-full);}
+.hcard-divider{height:1px;background:var(--border);margin:10px 0;}
+
+/* ---- STATUS DETAIL ---- */
+#s-status-detail{background:var(--bg);}
+.detail-header{background:var(--green);padding:44px 20px 16px;}
+.detail-tracking{font-size:11px;color:rgba(255,255,255,0.6);margin-bottom:4px;}
+.detail-cat{font-size:16px;font-weight:700;color:#fff;margin-bottom:6px;}
+.detail-body{flex:1;overflow-y:auto;padding:16px 16px 80px;}
+.detail-body::-webkit-scrollbar{display:none;}
+.timeline-wrap{background:var(--card);border-radius:var(--r-lg);padding:16px;margin-bottom:12px;border:1px solid var(--border);}
+.timeline-title{font-size:12px;font-weight:600;color:var(--text2);margin-bottom:14px;}
+.tline{display:flex;flex-direction:column;gap:0;}
+.tline-item{display:flex;gap:12px;position:relative;}
+.tline-item:not(:last-child)::before{content:'';position:absolute;left:11px;top:24px;bottom:-2px;width:2px;background:var(--border);}
+.tline-item.done::before{background:var(--green);}
+.tline-circle{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;z-index:1;margin-top:1px;}
+.tline-circle.done{background:var(--green);color:#fff;}
+.tline-circle.curr{background:var(--blue);color:#fff;box-shadow:0 0 0 4px var(--blue-light);}
+.tline-circle.future{background:var(--border);color:var(--text3);}
+.tline-content{flex:1;padding-bottom:16px;}
+.tline-label{font-size:13px;font-weight:600;color:var(--text);}
+.tline-label.curr{color:var(--blue);}
+.tline-label.future{color:var(--text3);}
+.tline-date{font-size:11px;color:var(--text3);margin-top:2px;}
+.detail-section-card{background:var(--card);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:10px;border:1px solid var(--border);}
+.dsec-label{font-size:11px;color:var(--text3);font-weight:600;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:8px;}
+.dsec-value{font-size:14px;color:var(--text);line-height:1.6;}
+.rep-response-card{background:var(--green-xlight);border:1px solid var(--green);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:12px;}
+.rrc-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.rrc-avatar{width:28px;height:28px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;flex-shrink:0;}
+.rrc-name{font-size:12px;font-weight:600;color:var(--green);}
+.rrc-label{font-size:10px;color:var(--text3);}
+.rrc-message{font-size:14px;color:var(--text);line-height:1.6;}
+.rrc-date{font-size:11px;color:var(--text3);margin-top:6px;}
+
+/* ---- ADMIN DASHBOARD ---- */
+#s-admin-dash{background:var(--bg);}
+.admin-header{background:var(--navy);padding:44px 20px 16px;}
+.admin-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.admin-logo{font-size:16px;font-weight:700;color:#fff;}
+.admin-scroll{flex:1;overflow-y:auto;padding:16px 16px 80px;}
+.admin-scroll::-webkit-scrollbar{display:none;}
+.admin-greeting{font-size:20px;font-weight:700;color:#fff;margin-bottom:4px;}
+.admin-date{font-size:12px;color:rgba(255,255,255,0.6);}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.stat-card{background:var(--card);border-radius:var(--r-lg);padding:14px 16px;border:1px solid var(--border);box-shadow:var(--shadow);}
+.stat-card.urgent{border-left:3px solid var(--red);}
+.stat-icon-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.stat-badge{width:36px;height:36px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:18px;}
+.stat-trend{font-size:11px;color:var(--green);}
+.stat-num{font-size:28px;font-weight:700;color:var(--navy);}
+.stat-num.red{color:var(--red);}
+.stat-num.blue{color:var(--blue);}
+.stat-num.green{color:var(--green);}
+.stat-label{font-size:11px;color:var(--text3);margin-top:3px;}
+.admin-section-head{font-size:13px;font-weight:600;color:var(--text2);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+.admin-section-head a{font-size:12px;color:var(--navy);cursor:pointer;}
+.admin-complaint-row{background:var(--card);border-radius:var(--r-lg);padding:12px 14px;margin-bottom:8px;border:1px solid var(--border);cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow);}
+.admin-complaint-row:hover{box-shadow:var(--shadow-md);}
+.acr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:5px;}
+.acr-cat{font-size:13px;font-weight:600;color:var(--text);}
+.acr-area{font-size:11px;color:var(--text2);}
+.acr-time{font-size:10px;color:var(--text3);}
+.admin-bnav{background:var(--navy);}
+.admin-bnav .bn-item svg{stroke:rgba(255,255,255,0.4);}
+.admin-bnav .bn-item.active svg{stroke:var(--gold);}
+.admin-bnav .bn-label{color:rgba(255,255,255,0.4);}
+.admin-bnav .bn-item.active .bn-label{color:var(--gold);}
+.admin-bnav .bn-dot{display:none;}
+
+/* ---- ADMIN LIST ---- */
+#s-admin-list{background:var(--bg);}
+.search-bar{background:rgba(255,255,255,0.12);border-radius:var(--r-lg);padding:10px 14px;display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.search-bar svg{width:16px;height:16px;fill:none;stroke:rgba(255,255,255,0.5);stroke-width:2;stroke-linecap:round;flex-shrink:0;}
+.search-placeholder{font-size:13px;color:rgba(255,255,255,0.4);}
+.admin-filter-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;}
+.admin-filter-chips::-webkit-scrollbar{display:none;}
+.afchip{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);border-radius:var(--r-full);padding:5px 12px;font-size:11px;white-space:nowrap;cursor:pointer;border:1px solid rgba(255,255,255,0.15);transition:all 0.2s;font-weight:500;}
+.afchip.active{background:#fff;color:var(--navy);}
+.afchip.urgent{background:var(--red-light);color:var(--red);border-color:var(--red);}
+.admin-list-body{flex:1;overflow-y:auto;padding:12px 16px 80px;}
+.admin-list-body::-webkit-scrollbar{display:none;}
+.alcard{background:var(--card);border-radius:var(--r-lg);padding:12px 14px;margin-bottom:8px;border:1px solid var(--border);border-left:3px solid transparent;cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow);}
+.alcard.urgent{border-left-color:var(--red);}
+.alcard.in-progress{border-left-color:var(--blue);}
+.alcard.resolved{border-left-color:var(--green);}
+.alcard:hover{box-shadow:var(--shadow-md);}
+.alcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px;}
+.alcard-cat{font-size:13px;font-weight:600;color:var(--text);}
+.alcard-info{font-size:11px;color:var(--text2);margin-bottom:4px;}
+.alcard-preview{font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.alcard-meta{display:flex;align-items:center;justify-content:space-between;margin-top:6px;}
+.alcard-time{font-size:10px;color:var(--text3);}
+
+/* ---- ADMIN DETAIL ---- */
+#s-admin-detail{background:var(--bg);}
+.admin-detail-header{background:var(--navy);padding:44px 20px 14px;}
+.adt-id{font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:4px;}
+.adt-cat{font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;}
+.admin-detail-body{flex:1;overflow-y:auto;padding:14px 16px 88px;}
+.admin-detail-body::-webkit-scrollbar{display:none;}
+.info-card{background:var(--card);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:10px;border:1px solid var(--border);}
+.info-row{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--border);}
+.info-row:last-child{border-bottom:none;padding-bottom:0;}
+.info-icon{width:32px;height:32px;border-radius:var(--r-sm);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;margin-top:2px;}
+.info-content{flex:1;}
+.info-label{font-size:11px;color:var(--text3);margin-bottom:2px;}
+.info-value{font-size:14px;font-weight:500;color:var(--text);}
+.call-btn{background:var(--green-light);color:var(--green);border-radius:var(--r-full);padding:6px 14px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;border:none;flex-shrink:0;margin-top:4px;}
+.admin-action-bar{position:absolute;bottom:0;left:0;right:0;padding:10px 16px 24px;background:var(--bg);border-top:1px solid var(--border);display:flex;gap:8px;}
+.btn-action-primary{flex:2;background:var(--navy);color:#fff;border:none;border-radius:var(--r-lg);padding:14px;font-size:14px;font-weight:600;font-family:'Hind Siliguri',sans-serif;cursor:pointer;}
+.btn-action-secondary{flex:1;background:transparent;color:var(--navy);border:1.5px solid var(--navy);border-radius:var(--r-lg);padding:14px;font-size:13px;font-weight:600;font-family:'Hind Siliguri',sans-serif;cursor:pointer;}
+.detail-desc{font-size:14px;color:var(--text);line-height:1.7;}
+.detail-photo-strip{width:100%;height:80px;background:var(--bg);border-radius:var(--r-lg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--text3);}
+
+/* ---- ADMIN UPDATE ---- */
+#s-admin-update{background:var(--bg);}
+.update-body{flex:1;overflow-y:auto;padding:16px 16px 88px;}
+.update-body::-webkit-scrollbar{display:none;}
+.status-option{background:var(--card);border:2px solid var(--border);border-radius:var(--r-lg);padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all 0.2s;}
+.status-option.selected{border-color:var(--blue);background:var(--blue-light);}
+.status-option.selected-green{border-color:var(--green);background:var(--green-xlight);}
+.radio-outer{width:20px;height:20px;border-radius:50%;border:2px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.status-option.selected .radio-outer{border-color:var(--blue);background:var(--blue);}
+.status-option.selected-green .radio-outer{border-color:var(--green);background:var(--green);}
+.radio-inner{width:8px;height:8px;border-radius:50%;background:#fff;display:none;}
+.status-option.selected .radio-inner,.status-option.selected-green .radio-inner{display:block;}
+.status-label{font-size:14px;font-weight:600;color:var(--text);}
+.status-sublabel{font-size:11px;color:var(--text3);margin-top:2px;}
+.quick-reply-wrap{margin-bottom:14px;}
+.qr-title{font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px;}
+.qr-chips{display:flex;gap:6px;flex-wrap:wrap;}
+.qrchip{background:var(--navy-light);color:var(--navy);border-radius:var(--r-full);padding:6px 12px;font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s;}
+.qrchip:hover{background:var(--navy);color:#fff;}
+.internal-note-toggle{font-size:12px;color:var(--text3);cursor:pointer;display:flex;align-items:center;gap:4px;padding:8px 0;}
+.section-title-sm{font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px;}
+.divider-line{height:1px;background:var(--border);margin:14px 0;}
+
+/* Nav panel */
+.nav-panel{flex:1;min-width:0;}
+.nav-section-title{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,0.4);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;margin-top:18px;}
+.nav-section-title:first-child{margin-top:0;}
+.nav-btn{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:9px 12px;margin-bottom:5px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:8px;}
+.nav-btn:hover{background:rgba(255,255,255,0.1);}
+.nav-btn.active{background:rgba(27,107,58,0.25);border-color:rgba(27,107,58,0.5);}
+.nav-btn.active.admin-active{background:rgba(27,58,107,0.3);border-color:rgba(27,58,107,0.5);}
+.nav-btn-num{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:rgba(255,255,255,0.3);width:20px;flex-shrink:0;}
+.nav-btn-label{font-size:12px;color:rgba(255,255,255,0.6);}
+.nav-btn.active .nav-btn-label{color:#fff;}
+.nav-btn-label span{display:block;font-size:10px;color:rgba(255,255,255,0.3);margin-top:1px;}
+.nav-active-indicator{width:6px;height:6px;border-radius:50%;background:var(--green);margin-left:auto;flex-shrink:0;}
+.nav-active-indicator.admin{background:var(--gold);}
+.instructions{font-family:'Syne',sans-serif;font-size:11px;color:rgba(255,255,255,0.3);line-height:1.6;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.06);}
+.pending-badge{margin-top:8px;background:rgba(240,165,0,0.2);border:1px solid rgba(240,165,0,0.5);color:#fff;padding:6px 10px;border-radius:10px;font-size:12px;display:none;}
+
+/* Production app mode: hide prototype chrome */
+.outer-header,.nav-panel{display:none !important;}
+body{background:var(--bg);padding:0;}
+.prototype-wrap{max-width:420px;justify-content:center;margin:0 auto;}
+.phone-outer{width:100%;max-width:420px;}
+.phone-frame{width:100%;background:transparent;box-shadow:none;padding:0;border-radius:0;}
+.phone-inner{height:100vh;border-radius:0;}
+.phone-notch{display:none;}
+.status-bar{top:0;}
+</style>
+</head>
+<body>
+
+<div class="outer-header">
+  <div class="outer-logo">অভিযোগ <span>·</span> Ovoijog <span style="color:rgba(255,255,255,0.3);font-size:14px;font-weight:600;"> UI Prototype</span></div>
+  <div class="mode-toggle">
+    <button class="mode-btn active" onclick="setMode('citizen', event)">🟢 Citizen</button>
+    <button class="mode-btn" onclick="setMode('admin', event)">🔵 Admin</button>
+  </div>
+</div>
+
+<div class="prototype-wrap">
+  <!-- Phone Frame -->
+  <div class="phone-outer">
+    <div class="phone-frame">
+      <div class="phone-inner">
+        <div class="phone-notch"></div>
+        <div class="status-bar" id="status-bar">
+          <span class="status-time">9:41</span>
+          <div class="status-icons">
+            <span class="sicon">▪▪▪</span>
+            <span class="sicon" style="font-size:10px;">WiFi</span>
+            <span class="sicon">⬛</span>
+          </div>
+        </div>
+        <div class="screens-wrap" id="screens-wrap">
+
+          <!-- S1: SPLASH -->
+          <div class="screen active" id="s-splash">
+            <div class="splash-bg">
+              <div class="splash-ring r1"></div>
+              <div class="splash-ring r2"></div>
+              <div class="splash-ring r3"></div>
+              <div class="splash-emblem">
+                <svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:none;stroke:rgba(255,255,255,0.9);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/><path d="M19 8l2 2M5 8L3 10"/></svg>
+              </div>
+              <div class="splash-title">অভিযোগ</div>
+              <div class="splash-sub">দিনাজপুর-৫ · Dinajpur-5</div>
+              <div class="splash-loader"><div class="splash-loader-fill"></div></div>
+              <div class="splash-version">v1.0.0 · সরকারি সেবা</div>
+            </div>
+          </div>
+
+          <!-- S2: LANGUAGE -->
+          <div class="screen" id="s-lang">
+            <div class="lang-header">
+              <div class="lang-header-title">আপনার ভাষা বেছে নিন</div>
+              <div class="lang-header-sub">Choose Your Language</div>
+            </div>
+            <div class="lang-body">
+              <div class="lang-card active" id="lc-bn" onclick="selectLang('bn')">
+                <div class="lang-flag">🇧🇩</div>
+                <div class="lang-text">
+                  <div class="lang-name">বাংলা</div>
+                  <div class="lang-hint">Bangla — বাংলাদেশ</div>
+                </div>
+                <div class="lang-check">✓</div>
+              </div>
+              <div class="lang-card" id="lc-en" onclick="selectLang('en')">
+                <div class="lang-flag" style="font-size:18px;font-weight:700;color:var(--navy);">EN</div>
+                <div class="lang-text">
+                  <div class="lang-name" style="font-size:20px;">English</div>
+                  <div class="lang-hint">ইংরেজি ভাষা</div>
+                </div>
+                <div class="lang-check">✓</div>
+              </div>
+            </div>
+            <div style="padding:0 20px;"><button class="btn-primary" onclick="goTo('s-onboard1')">পরবর্তী / Continue</button></div>
+            <div class="lang-footer" style="margin-top:12px;">আপনি পরে সেটিংস থেকে ভাষা পরিবর্তন করতে পারবেন</div>
+          </div>
+
+          <!-- S3: ONBOARDING 1 -->
+          <div class="screen ob-screen" id="s-onboard1">
+            <div class="status-bar dark" style="position:absolute;z-index:10;top:0;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;"><span class="status-time" style="color:#1c1c1e;">9:41</span><div style="display:flex;gap:5px;"><span style="font-size:11px;color:#1c1c1e;">▪▪▪ WiFi ⬛</span></div></div>
+            <span class="ob-skip" onclick="goTo('s-home')">এড়িয়ে যান ›</span>
+            <div class="ob-illustration">
+              <svg viewBox="0 0 220 180" style="width:200px;height:160px;">
+                <rect x="60" y="20" width="100" height="140" rx="14" fill="#E8F5EE" stroke="#1B6B3A" stroke-width="2"/>
+                <rect x="68" y="50" width="84" height="70" rx="6" fill="#fff"/>
+                <rect x="76" y="60" width="52" height="6" rx="3" fill="#C8E6D4"/>
+                <rect x="76" y="72" width="36" height="5" rx="2.5" fill="#E0F0E8"/>
+                <rect x="76" y="83" width="44" height="5" rx="2.5" fill="#E0F0E8"/>
+                <rect x="76" y="98" width="68" height="14" rx="7" fill="#1B6B3A"/>
+                <rect x="76" y="98" width="68" height="14" rx="7" fill="#1B6B3A"/>
+                <circle cx="80" cy="32" r="5" fill="#fff" opacity=".5"/>
+                <rect x="90" y="30" width="40" height="4" rx="2" fill="#fff" opacity=".5"/>
+                <circle cx="152" cy="148" r="5" fill="#1B6B3A"/>
+                <rect x="72" y="150" width="26" height="4" rx="2" fill="#E0F0E8"/>
+                <path d="M168 60 C 180 55 188 65 185 75 C 182 85 170 82 165 78" fill="none" stroke="#F0A500" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="168" cy="58" r="8" fill="#FFF3CC" stroke="#F0A500" stroke-width="1.5"/>
+                <text x="165" y="62" font-size="9" fill="#c48400" font-weight="700">!</text>
+              </svg>
+            </div>
+            <div class="ob-content">
+              <div class="ob-tag">ধাপ ১ / ৩</div>
+              <div class="ob-title">আপনার অভিযোগ সহজেই জানান</div>
+              <div class="ob-desc">ফোন থেকে মাত্র কয়েক মিনিটে আপনার সমস্যা প্রতিনিধির কাছে পৌঁছে দিন।</div>
+            </div>
+            <div class="ob-dots"><div class="ob-dot active"></div><div class="ob-dot"></div><div class="ob-dot"></div></div>
+            <div class="ob-btn-row"><button class="btn-primary" onclick="goTo('s-onboard2')">পরবর্তী / Next →</button></div>
+          </div>
+
+          <!-- S4: ONBOARDING 2 -->
+          <div class="screen ob-screen" id="s-onboard2">
+            <div class="status-bar dark" style="position:absolute;z-index:10;top:0;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;"><span style="color:#1c1c1e;font-size:14px;font-weight:700;">9:41</span><div><span style="font-size:11px;color:#1c1c1e;">▪▪▪ WiFi ⬛</span></div></div>
+            <span class="ob-skip" onclick="goTo('s-home')">এড়িয়ে যান ›</span>
+            <div class="ob-illustration">
+              <svg viewBox="0 0 220 180" style="width:200px;height:160px;">
+                <circle cx="110" cy="80" r="50" fill="#E6EDF8" stroke="#1B3A6B" stroke-width="2"/>
+                <rect x="82" y="55" width="56" height="36" rx="6" fill="#fff"/>
+                <rect x="90" y="63" width="40" height="4" rx="2" fill="#C5D5ED"/>
+                <rect x="90" y="73" width="28" height="4" rx="2" fill="#D8E4F5"/>
+                <circle cx="82" cy="110" r="16" fill="#E8F5EE" stroke="#1B6B3A" stroke-width="2"/>
+                <circle cx="138" cy="110" r="16" fill="#FFF8E7" stroke="#F0A500" stroke-width="2"/>
+                <path d="M82 110 L110 96 L138 110" fill="none" stroke="#1B3A6B" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <text x="74" y="114" font-size="12">👤</text>
+                <text x="130" y="114" font-size="12">📋</text>
+                <text x="102" y="100" font-size="9" fill="#1B3A6B" font-weight="600">DJP-00847</text>
+              </svg>
+            </div>
+            <div class="ob-content">
+              <div class="ob-tag">ধাপ ২ / ৩</div>
+              <div class="ob-title">প্রতিনিধি আপনার কথা শুনবেন</div>
+              <div class="ob-desc">আপনার অভিযোগ সরাসরি দিনাজপুর-৫ এর প্রতিনিধির দপ্তরে পৌঁছে যাবে।</div>
+            </div>
+            <div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot active"></div><div class="ob-dot"></div></div>
+            <div class="ob-btn-row"><button class="btn-secondary" onclick="goTo('s-onboard1')" style="flex:none;padding:16px 18px;">←</button><button class="btn-primary" onclick="goTo('s-onboard3')">পরবর্তী / Next →</button></div>
+          </div>
+
+          <!-- S5: ONBOARDING 3 -->
+          <div class="screen ob-screen" id="s-onboard3">
+            <div class="status-bar dark" style="position:absolute;z-index:10;top:0;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;"><span style="color:#1c1c1e;font-size:14px;font-weight:700;">9:41</span><div><span style="font-size:11px;color:#1c1c1e;">▪▪▪ WiFi ⬛</span></div></div>
+            <div class="ob-illustration">
+              <svg viewBox="0 0 220 180" style="width:200px;height:160px;">
+                <circle cx="110" cy="80" r="52" fill="#E8F5EE" stroke="#1B6B3A" stroke-width="2"/>
+                <circle cx="110" cy="80" r="34" fill="#fff"/>
+                <path d="M92 80 L105 93 L130 68" fill="none" stroke="#1B6B3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="155" cy="40" r="14" fill="#FFF8E7" stroke="#F0A500" stroke-width="1.5"/>
+                <text x="149" y="45" font-size="13">🌟</text>
+                <circle cx="60" cy="130" r="12" fill="#E6EDF8" stroke="#1B3A6B" stroke-width="1.5"/>
+                <text x="55" y="135" font-size="12">📱</text>
+              </svg>
+            </div>
+            <div class="ob-content">
+              <div class="ob-tag">ধাপ ৩ / ৩</div>
+              <div class="ob-title">আপডেট পাবেন আপনার ফোনে</div>
+              <div class="ob-desc">অভিযোগের অগ্রগতি SMS ও অ্যাপে জানানো হবে। আপনার কণ্ঠস্বর গুরুত্বপূর্ণ।</div>
+            </div>
+            <div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot active"></div></div>
+            <div class="ob-btn-row"><button class="btn-primary" onclick="goTo('s-home')" style="background:var(--green);font-size:16px;">শুরু করুন / Get Started 🚀</button></div>
+          </div>
+
+          <!-- S6: HOME -->
+          <div class="screen" id="s-home" style="background:var(--bg);">
+            <div class="home-top">
+              <div class="home-topbar">
+                <div class="home-logo">অভিযোগ</div>
+                <div class="home-icons">
+                  <div class="ticon" onclick="goTo('s-history')"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+                  <div class="ticon" onclick="enterAdminMode()"><svg viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z"/><path d="M9.5 12.5l1.8 1.8L15 10.6"/></svg></div>
+                </div>
+              </div>
+              <div class="rep-banner">
+                <div class="rep-avatar">প্র</div>
+                <div class="rep-info">
+                  <div class="rep-name">AZM Rezwanul Haque</div>
+                  <div class="rep-role">সংসদ সদস্য · দিনাজপুর-৫</div>
+                </div>
+                <div class="rep-badge">✓ যাচাই</div>
+              </div>
+              <div id="pending-badge" class="pending-badge">অফলাইন অপেক্ষমাণ অভিযোগ: <span id="pending-count">0</span> / Pending offline complaints</div>
+            </div>
+            <div class="home-scroll">
+              <div class="home-cta" onclick="goTo('s-form1')">
+                <div class="cta-icon-wrap">
+                  <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <div class="cta-text-wrap">
+                  <span class="cta-main">অভিযোগ দিন</span>
+                  <span class="cta-sub">Submit a Complaint</span>
+                </div>
+                <div class="cta-arrow">›</div>
+              </div>
+              <div class="section-head">আমার সাম্প্রতিক অভিযোগ <a onclick="goTo('s-history')">সব দেখুন →</a></div>
+              <div class="complaint-card" onclick="openComplaintDetailByTracking('DJP-2025-00847')">
+                <div class="cc-icon-wrap">🛣️</div>
+                <div class="cc-body">
+                  <div class="cc-cat">রাস্তা ও সেতু · বিরগঞ্জ</div>
+                  <div class="cc-desc">গ্রামের প্রধান রাস্তা ভাঙা</div>
+                  <div class="cc-meta">৩ দিন আগে · DJP-2025-00847</div>
+                </div>
+                <div class="status-chip chip-prog">প্রক্রিয়াধীন</div>
+              </div>
+              <div class="complaint-card">
+                <div class="cc-icon-wrap">💧</div>
+                <div class="cc-body">
+                  <div class="cc-cat">পানি সমস্যা · নবাবগঞ্জ</div>
+                  <div class="cc-desc">টিউবওয়েল নষ্ট হয়েছে</div>
+                  <div class="cc-meta">১২ দিন আগে · DJP-2025-00829</div>
+                </div>
+                <div class="status-chip chip-done">সমাধান</div>
+              </div>
+              <div class="section-head" style="margin-top:16px;">হেল্পলাইন</div>
+              <div style="background:var(--card);border-radius:var(--r-lg);padding:14px 16px;border:1px solid var(--border);display:flex;align-items:center;gap:12px;">
+                <div style="width:40px;height:40px;border-radius:50%;background:var(--gold-light);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">📞</div>
+                <div style="flex:1;"><div style="font-size:14px;font-weight:600;">সমস্যা হলে কল করুন</div><div style="font-size:13px;color:var(--green);font-weight:700;margin-top:2px;">01XXXXXXXXX</div></div>
+                <div style="background:var(--green);color:#fff;border-radius:var(--r-full);padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;">কল</div>
+              </div>
+            </div>
+            <div class="bottom-nav">
+              <div class="bn-item active" onclick="goTo('s-home')">
+                <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <div class="bn-label">হোম</div><div class="bn-dot"></div>
+              </div>
+              <div class="bn-item" onclick="goTo('s-history')">
+                <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <div class="bn-label">অভিযোগ</div><div class="bn-dot"></div>
+              </div>
+              <div class="bn-item">
+                <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <div class="bn-label">বিজ্ঞপ্তি</div><div class="bn-dot"></div>
+              </div>
+              <div class="bn-item">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                <div class="bn-label">প্রোফাইল</div><div class="bn-dot"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- S7: FORM STEP 1 -->
+          <div class="screen form-screen" id="s-form1">
+            <div class="form-header">
+              <div class="back-btn" onclick="goTo('s-home')"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> হোম</div>
+              <div class="form-step-label">ধাপ ১ / ৪ — আপনার পরিচয়</div>
+              <div class="form-title">আপনার তথ্য দিন</div>
+              <div class="progress-row"><div class="prog-seg curr"></div><div class="prog-seg"></div><div class="prog-seg"></div><div class="prog-seg"></div></div>
+            </div>
+            <div class="form-body" style="padding-bottom:88px;">
+              <div class="field-group">
+                <div class="field-label"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg> আপনার নাম / Your Name</div>
+                <input id="citizen-name" class="field-input" type="text" placeholder="যেমন: মোহাম্মদ রকিব" value="" />
+              </div>
+              <div class="field-group">
+                <div class="field-label"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> মোবাইল নম্বর / Mobile Number</div>
+                <input id="citizen-mobile" class="field-input" type="tel" placeholder="০১XXXXXXXXX" value="+880 " />
+              </div>
+              <div class="save-toggle">
+                <div class="save-toggle-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div><div class="save-toggle-text">আমার তথ্য সেভ করুন</div><div class="save-toggle-hint">Save my info for next time</div></div>
+              </div>
+            </div>
+            <div class="form-footer"><button id="btn-step1-next" class="btn-primary">পরবর্তী / Next →</button></div>
+          </div>
+
+          <!-- S8: FORM STEP 2 -->
+          <div class="screen form-screen" id="s-form2">
+            <div class="form-header">
+              <div class="back-btn" onclick="goTo('s-form1')"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> ফিরুন</div>
+              <div class="form-step-label">ধাপ ২ / ৪ — আপনার এলাকা</div>
+              <div class="form-title">আপনি কোথায় থাকেন?</div>
+              <div class="progress-row"><div class="prog-seg done"></div><div class="prog-seg curr"></div><div class="prog-seg"></div><div class="prog-seg"></div></div>
+            </div>
+            <div class="form-body" style="padding-bottom:88px;">
+              <div class="field-group">
+                <div class="field-label">উপজেলা / Upazila</div>
+                <select id="citizen-upazila" class="field-select">
+                  <option value="">উপজেলা বেছে নিন...</option>
+                  <option value="birganj" selected>বিরগঞ্জ — Birganj</option>
+                  <option>নবাবগঞ্জ — Nawabganj</option>
+                  <option>চিরিরবন্দর — Chirirbandar</option>
+                  <option>খানসামা — Khansama</option>
+                  <option>পার্বতীপুর — Parbatipur</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <div class="field-label">ইউনিয়ন / Union</div>
+                <select id="citizen-union" class="field-select">
+                  <option>খামার ইউনিয়ন</option>
+                  <option>ভোগনগর ইউনিয়ন</option>
+                  <option>সাতোর ইউনিয়ন</option>
+                  <option>মোহনপুর ইউনিয়ন</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <div class="field-label">গ্রামের নাম / Village Name</div>
+                <input id="citizen-village" class="field-input" type="text" placeholder="যেমন: বাহাদুরপুর গ্রাম" />
+              </div>
+              <div class="gps-btn">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>
+                <div><div class="gps-text">আমার অবস্থান নিন (ঐচ্ছিক)</div><div class="gps-sub">Use GPS location · optional</div></div>
+              </div>
+            </div>
+            <div class="form-footer"><button id="btn-step2-next" class="btn-primary">পরবর্তী / Next →</button></div>
+          </div>
+
+          <!-- S9: FORM STEP 3 — CATEGORY -->
+          <div class="screen form-screen" id="s-form3">
+            <div class="form-header">
+              <div class="back-btn" onclick="goTo('s-form2')"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> ফিরুন</div>
+              <div class="form-step-label">ধাপ ৩ / ৪ — বিষয়</div>
+              <div class="form-title">কী বিষয়ে অভিযোগ?</div>
+              <div class="progress-row"><div class="prog-seg done"></div><div class="prog-seg done"></div><div class="prog-seg curr"></div><div class="prog-seg"></div></div>
+            </div>
+            <div class="form-body" style="padding-bottom:88px;">
+              <div class="cat-grid" id="cat-grid">
+                <div class="cat-item selected" onclick="selectCat(this)"><span class="cat-item-icon">🛣️</span><span class="cat-item-name">রাস্তা/সেতু</span><span class="cat-item-en">Road / Bridge</span><div class="selected-indicator">✓</div></div>
+                <div class="cat-item" onclick="selectCat(this)"><span class="cat-item-icon">💧</span><span class="cat-item-name">পানি সমস্যা</span><span class="cat-item-en">Water Issue</span><div class="selected-indicator">✓</div></div>
+                <div class="cat-item" onclick="selectCat(this)"><span class="cat-item-icon">💡</span><span class="cat-item-name">বিদ্যুৎ</span><span class="cat-item-en">Electricity</span><div class="selected-indicator">✓</div></div>
+                <div class="cat-item" onclick="selectCat(this)"><span class="cat-item-icon">🌾</span><span class="cat-item-name">কৃষি সহায়তা</span><span class="cat-item-en">Agriculture</span><div class="selected-indicator">✓</div></div>
+                <div class="cat-item" onclick="selectCat(this)"><span class="cat-item-icon">🏫</span><span class="cat-item-name">শিক্ষা</span><span class="cat-item-en">Education</span><div class="selected-indicator">✓</div></div>
+                <div class="cat-item" onclick="selectCat(this)"><span class="cat-item-icon">🏥</span><span class="cat-item-name">স্বাস্থ্যসেবা</span><span class="cat-item-en">Healthcare</span><div class="selected-indicator">✓</div></div>
+                <div class="cat-item" onclick="selectCat(this)"><span class="cat-item-icon">🛡️</span><span class="cat-item-name">নিরাপত্তা</span><span class="cat-item-en">Security</span><div class="selected-indicator">✓</div></div>
+                <div class="cat-item" onclick="selectCat(this)"><span class="cat-item-icon">⚙️</span><span class="cat-item-name">অন্যান্য</span><span class="cat-item-en">Other</span><div class="selected-indicator">✓</div></div>
+              </div>
+            </div>
+            <div class="form-footer"><button id="btn-step3-next" class="btn-primary">পরবর্তী / Next →</button></div>
+          </div>
+
+          <!-- S10: FORM STEP 4 — PHOTO -->
+          <div class="screen form-screen" id="s-form4">
+            <div class="form-header">
+              <div class="back-btn" onclick="goTo('s-form3')"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> ফিরুন</div>
+              <div class="form-step-label">ধাপ ৪ / ৪ — বিবরণ ও ছবি</div>
+              <div class="form-title">আরও তথ্য দিন (ঐচ্ছিক)</div>
+              <div class="progress-row"><div class="prog-seg done"></div><div class="prog-seg done"></div><div class="prog-seg done"></div><div class="prog-seg curr"></div></div>
+            </div>
+            <div class="form-body" style="padding-bottom:88px;">
+              <div class="photo-optional-label">ছবি যোগ করলে অভিযোগ আরও শক্তিশালী হয়</div>
+              <div class="photo-btns">
+                <div class="photo-btn photo-primary" id="photo-camera-btn">
+                  <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  <span class="photo-btn-text">ক্যামেরা</span>
+                </div>
+                <div class="photo-btn" id="photo-gallery-btn">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  <span class="photo-btn-text" style="color:var(--green);">গ্যালারি</span>
+                </div>
+              </div>
+              <div class="photo-upload-area">
+                <div class="photo-icon">📷</div>
+                <div class="photo-hint">ছবি যোগ করুন</div>
+                <div class="photo-hint2">Tap Camera or Gallery above</div>
+              </div>
+              <input id="citizen-photo-camera" type="file" accept="image/*" capture="environment" style="display:none;" />
+              <input id="citizen-photo-gallery" type="file" accept="image/*" style="display:none;" />
+              <div class="field-group">
+                <div class="field-label">বিস্তারিত বলুন (ঐচ্ছিক)</div>
+                <textarea id="citizen-description" class="text-area" placeholder="যেমন: আমাদের গ্রামের প্রধান রাস্তাটি ৩ মাস ধরে ভাঙা। বৃষ্টিতে পানি জমে যানবাহন চলতে পারছে না..."></textarea>
+              </div>
+            </div>
+            <div class="form-footer"><button id="btn-step4-review" class="btn-primary" style="background:var(--gold);color:var(--text);">পর্যালোচনা করুন / Review →</button></div>
+          </div>
+
+          <!-- S11: REVIEW -->
+          <div class="screen" id="s-review" style="background:var(--bg);">
+            <div class="form-header">
+              <div class="back-btn" onclick="goTo('s-form4')"><svg viewBox="0 0 24 24" style="stroke:rgba(255,255,255,0.7)"><polyline points="15 18 9 12 15 6"/></svg> ফিরুন</div>
+              <div class="form-title">অভিযোগ পর্যালোচনা করুন</div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.65);">সব তথ্য ঠিক আছে কিনা দেখুন</div>
+            </div>
+            <div class="review-sections">
+              <div class="review-card">
+                <div class="review-card-head"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="review-card-head-text">ব্যক্তিগত তথ্য</span><span class="review-card-edit" onclick="goTo('s-form1')">সম্পাদনা</span></div>
+                <div class="review-card-body"><div class="review-val">মোহাম্মদ রকিব</div><div class="review-sub">📱 +880 01712345678</div></div>
+              </div>
+              <div class="review-card">
+                <div class="review-card-head"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="review-card-head-text">এলাকা</span><span class="review-card-edit" onclick="goTo('s-form2')">সম্পাদনা</span></div>
+                <div class="review-card-body"><div class="review-val">বিরগঞ্জ উপজেলা</div><div class="review-sub">খামার ইউনিয়ন · বাহাদুরপুর গ্রাম</div></div>
+              </div>
+              <div class="review-card">
+                <div class="review-card-head"><svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg><span class="review-card-head-text">বিষয়</span><span class="review-card-edit" onclick="goTo('s-form3')">সম্পাদনা</span></div>
+                <div class="review-card-body"><div class="review-val">🛣️ রাস্তা ও সেতু</div></div>
+              </div>
+              <div class="review-card">
+                <div class="review-card-head"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="review-card-head-text">বিবরণ ও ছবি</span><span class="review-card-edit" onclick="goTo('s-form4')">সম্পাদনা</span></div>
+                <div class="review-card-body"><div class="review-val" style="font-size:13px;font-weight:400;color:var(--text2);">গ্রামের প্রধান রাস্তাটি ৩ মাস ধরে ভাঙা...</div><div style="margin-top:8px;display:flex;align-items:center;gap:8px;"><div class="review-photo-thumb">🌄</div><div style="font-size:12px;color:var(--text2);">১টি ছবি সংযুক্ত</div></div></div>
+              </div>
+            </div>
+            <div class="review-footer">
+              <button class="btn-outline" onclick="goTo('s-form1')">পরিবর্তন</button>
+              <button id="submit-complaint-btn" class="btn-submit">জমা দিন / Submit ✓</button>
+            </div>
+          </div>
+
+          <!-- S12: SUCCESS -->
+          <div class="screen" id="s-success" style="background:#fff;">
+            <div style="height:44px;background:#fff;"></div>
+            <div class="success-body">
+              <div class="success-check-wrap"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="success-title">অভিযোগ জমা হয়েছে!</div>
+              <div class="success-sub">Complaint Submitted Successfully</div>
+              <div class="tracking-card">
+                <div class="tracking-label">আপনার ট্র্যাকিং নম্বর</div>
+                <div class="tracking-id">DJP-2025-00847</div>
+                <div class="tracking-note">এই নম্বরটি লিখে রাখুন · Write this down</div>
+              </div>
+              <div class="success-steps">
+                <div class="success-step"><div class="step-num">১</div><div class="step-text">আমরা আপনার অভিযোগ পর্যালোচনা করব</div></div>
+                <div class="success-step"><div class="step-num">২</div><div class="step-text">প্রতিনিধির দল বিষয়টি যাচাই করবে</div></div>
+                <div class="success-step"><div class="step-num">৩</div><div class="step-text">আপনার মোবাইলে আপডেট SMS পাঠানো হবে</div></div>
+              </div>
+            </div>
+            <div class="success-footer"><button class="btn-primary" onclick="goTo('s-home')">হোমে ফিরুন / Back to Home</button></div>
+          </div>
+
+          <!-- S13: HISTORY -->
+          <div class="screen" id="s-history" style="background:var(--bg);">
+            <div class="history-header">
+              <div class="back-btn" onclick="goTo('s-home')" style="color:rgba(255,255,255,0.7)"><svg viewBox="0 0 24 24" style="stroke:rgba(255,255,255,0.7)"><polyline points="15 18 9 12 15 6"/></svg> হোম</div>
+              <div class="history-title">আমার অভিযোগ</div>
+              <div class="filter-chips">
+                <div class="fchip active">সব / All</div>
+                <div class="fchip">নতুন</div>
+                <div class="fchip">প্রক্রিয়াধীন</div>
+                <div class="fchip">সমাধান</div>
+              </div>
+            </div>
+            <div class="history-list">
+              <div class="hcard" onclick="openComplaintDetailByTracking('DJP-2025-00847')">
+                <div class="hcard-top"><div><div class="hcard-cat">🛣️ রাস্তা ও সেতু</div><div class="hcard-desc">গ্রামের প্রধান রাস্তা ভাঙা</div></div><div class="status-chip chip-prog">প্রক্রিয়াধীন</div></div>
+                <div class="hcard-meta"><span>৩ দিন আগে</span> <span class="hcard-id">DJP-2025-00847</span></div>
+              </div>
+              <div class="hcard">
+                <div class="hcard-top"><div><div class="hcard-cat">💧 পানি সমস্যা</div><div class="hcard-desc">টিউবওয়েল নষ্ট হয়ে গেছে</div></div><div class="status-chip chip-done">সমাধান</div></div>
+                <div class="hcard-meta"><span>১২ দিন আগে</span> <span class="hcard-id">DJP-2025-00829</span></div>
+              </div>
+              <div class="hcard">
+                <div class="hcard-top"><div><div class="hcard-cat">💡 বিদ্যুৎ সমস্যা</div><div class="hcard-desc">৩ দিন ধরে লোডশেডিং</div></div><div class="status-chip chip-done">সমাধান</div></div>
+                <div class="hcard-meta"><span>২৮ দিন আগে</span> <span class="hcard-id">DJP-2025-00801</span></div>
+              </div>
+              <div class="hcard">
+                <div class="hcard-top"><div><div class="hcard-cat">🌾 কৃষি সহায়তা</div><div class="hcard-desc">সেচ পাম্প অকেজো</div></div><div class="status-chip chip-action" style="background:var(--gold-light);color:var(--gold-dark);">ব্যবস্থা নেওয়া হচ্ছে</div></div>
+                <div class="hcard-meta"><span>৩৫ দিন আগে</span> <span class="hcard-id">DJP-2025-00788</span></div>
+              </div>
+              <div class="hcard">
+                <div class="hcard-top"><div><div class="hcard-cat">🏥 স্বাস্থ্যসেবা</div><div class="hcard-desc">কমিউনিটি ক্লিনিক বন্ধ</div></div><div class="status-chip chip-new">নতুন</div></div>
+                <div class="hcard-meta"><span>৪৮ দিন আগে</span> <span class="hcard-id">DJP-2025-00765</span></div>
+              </div>
+            </div>
+            <div class="bottom-nav">
+              <div class="bn-item" onclick="goTo('s-home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><div class="bn-label">হোম</div><div class="bn-dot"></div></div>
+              <div class="bn-item active"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><div class="bn-label">অভিযোগ</div><div class="bn-dot"></div></div>
+              <div class="bn-item"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="bn-label">বিজ্ঞপ্তি</div><div class="bn-dot"></div></div>
+              <div class="bn-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg><div class="bn-label">প্রোফাইল</div><div class="bn-dot"></div></div>
+            </div>
+          </div>
+
+          <!-- S14: STATUS DETAIL -->
+          <div class="screen" id="s-status-detail" style="background:var(--bg);">
+            <div class="detail-header">
+              <div class="back-btn" onclick="goTo('s-history')" style="color:rgba(255,255,255,0.7)"><svg viewBox="0 0 24 24" style="stroke:rgba(255,255,255,0.7)"><polyline points="15 18 9 12 15 6"/></svg> আমার অভিযোগ</div>
+              <div class="detail-tracking">DJP-2025-00847 · ৩ দিন আগে</div>
+              <div class="detail-cat">🛣️ রাস্তা ও সেতু সমস্যা</div>
+              <div class="status-chip chip-prog" style="display:inline-block;">প্রক্রিয়াধীন</div>
+            </div>
+            <div class="detail-body">
+              <div class="timeline-wrap">
+                <div class="timeline-title">অভিযোগের অবস্থা</div>
+                <div class="tline">
+                  <div class="tline-item done"><div class="tline-circle done">✓</div><div class="tline-content"><div class="tline-label">জমা হয়েছে</div><div class="tline-date">১৫ জানুয়ারি ২০২৫ · সকাল ১০:২৩</div></div></div>
+                  <div class="tline-item done"><div class="tline-circle curr">●</div><div class="tline-content"><div class="tline-label curr">পর্যালোচনাধীন</div><div class="tline-date">১৭ জানুয়ারি ২০২৫ · বিকাল ৩:০০</div></div></div>
+                  <div class="tline-item"><div class="tline-circle future">○</div><div class="tline-content"><div class="tline-label future">সমাধান হবে</div><div class="tline-date">অপেক্ষায়...</div></div></div>
+                </div>
+              </div>
+              <div class="rep-response-card">
+                <div class="rrc-head"><div class="rrc-avatar">প্র</div><div><div class="rrc-name">প্রতিনিধির দপ্তর</div><div class="rrc-label">দিনাজপুর-৫</div></div></div>
+                <div class="rrc-message">আপনার অভিযোগ পেয়েছি। সড়ক ও জনপথ বিভাগকে বিষয়টি জানানো হয়েছে। শীঘ্রই ব্যবস্থা নেওয়া হবে।</div>
+                <div class="rrc-date">১৭ জানুয়ারি ২০২৫</div>
+              </div>
+              <div class="detail-section-card">
+                <div class="dsec-label">আপনার অভিযোগ</div>
+                <div class="dsec-value">গ্রামের প্রধান রাস্তাটি ৩ মাস ধরে ভাঙা। বৃষ্টিতে পানি জমে যানবাহন চলাচল করতে পারছে না। শিশুরা স্কুলে যেতে পারছে না।</div>
+              </div>
+              <div class="detail-section-card">
+                <div class="dsec-label">এলাকা</div>
+                <div class="dsec-value">বিরগঞ্জ · খামার ইউনিয়ন · বাহাদুরপুর গ্রাম</div>
+              </div>
+            </div>
+            <div class="bottom-nav">
+              <div class="bn-item" onclick="goTo('s-home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><div class="bn-label">হোম</div><div class="bn-dot"></div></div>
+              <div class="bn-item active" onclick="goTo('s-history')"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><div class="bn-label">অভিযোগ</div><div class="bn-dot"></div></div>
+              <div class="bn-item"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg><div class="bn-label">বিজ্ঞপ্তি</div><div class="bn-dot"></div></div>
+              <div class="bn-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg><div class="bn-label">প্রোফাইল</div><div class="bn-dot"></div></div>
+            </div>
+          </div>
+
+          <!-- A2: ADMIN DASHBOARD -->
+          <div class="screen" id="s-admin-dash" style="background:var(--bg);">
+            <div class="admin-header">
+              <div class="admin-topbar">
+                <div>
+                  <div class="admin-greeting">সুপ্রভাত, জাহাঙ্গীর ভাই</div>
+                  <div class="admin-date">শনিবার, ১৮ জানুয়ারি ২০২৫</div>
+                </div>
+                <div class="ticon"><svg viewBox="0 0 24 24" style="stroke:#fff;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+              </div>
+              <div class="search-bar">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <div class="search-placeholder">অভিযোগ বা নাম খুঁজুন...</div>
+              </div>
+            </div>
+            <div class="admin-scroll">
+              <div class="stat-grid">
+                <div class="stat-card">
+                  <div class="stat-icon-row"><div class="stat-badge" style="background:#F0FAF4;">🆕</div><span class="stat-trend">+৬ আজ</span></div>
+                  <div class="stat-num">0</div>
+                  <div class="stat-label">নতুন অভিযোগ</div>
+                </div>
+                <div class="stat-card urgent">
+                  <div class="stat-icon-row"><div class="stat-badge" style="background:var(--red-light);">🚨</div><span class="stat-trend" style="color:var(--red);">জরুরি</span></div>
+                  <div class="stat-num red">0</div>
+                  <div class="stat-label">জরুরি মনোযোগ প্রয়োজন</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon-row"><div class="stat-badge" style="background:var(--blue-light);">🔵</div><span class="stat-trend" style="color:var(--blue);">চলমান</span></div>
+                  <div class="stat-num blue">0</div>
+                  <div class="stat-label">প্রক্রিয়াধীন</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon-row"><div class="stat-badge" style="background:var(--green-light);">✅</div><span class="stat-trend">এই মাসে</span></div>
+                  <div class="stat-num green">0</div>
+                  <div class="stat-label">সমাধান হয়েছে</div>
+                </div>
+              </div>
+              <div class="admin-section-head">সাম্প্রতিক অভিযোগ <a onclick="goTo('s-admin-list')">সব দেখুন →</a></div>
+              <div class="admin-complaint-row" onclick="goTo('s-admin-detail')">
+                <div class="acr-top"><div class="acr-cat">🛣️ রাস্তা সমস্যা · বিরগঞ্জ</div><div class="status-chip chip-urgent">জরুরি</div></div>
+                <div class="acr-area">মোহাম্মদ রকিব · খামার ইউনিয়ন</div>
+                <div class="acr-time">২ ঘণ্টা আগে</div>
+              </div>
+              <div class="admin-complaint-row">
+                <div class="acr-top"><div class="acr-cat">💧 পানি সমস্যা · নবাবগঞ্জ</div><div class="status-chip chip-new">নতুন</div></div>
+                <div class="acr-area">ফাতেমা বেগম · ঘোড়াঘাট ইউনিয়ন</div>
+                <div class="acr-time">৪ ঘণ্টা আগে</div>
+              </div>
+              <div class="admin-complaint-row">
+                <div class="acr-top"><div class="acr-cat">💡 বিদ্যুৎ · চিরিরবন্দর</div><div class="status-chip chip-prog">প্রক্রিয়াধীন</div></div>
+                <div class="acr-area">আব্দুল করিম · কাজলদিঘী</div>
+                <div class="acr-time">৬ ঘণ্টা আগে</div>
+              </div>
+              <div style="background:var(--navy-light);border-radius:var(--r-lg);padding:14px 16px;margin-top:4px;">
+                <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:4px;">এই সপ্তাহ · ৭ দিন</div>
+                <div style="display:flex;gap:4px;align-items:flex-end;height:48px;margin-bottom:4px;">
+                  <div style="flex:1;background:var(--navy);opacity:0.3;border-radius:2px 2px 0 0;height:40%;"></div>
+                  <div style="flex:1;background:var(--navy);opacity:0.5;border-radius:2px 2px 0 0;height:60%;"></div>
+                  <div style="flex:1;background:var(--navy);opacity:0.4;border-radius:2px 2px 0 0;height:45%;"></div>
+                  <div style="flex:1;background:var(--navy);opacity:0.7;border-radius:2px 2px 0 0;height:80%;"></div>
+                  <div style="flex:1;background:var(--navy);opacity:0.5;border-radius:2px 2px 0 0;height:55%;"></div>
+                  <div style="flex:1;background:var(--navy);opacity:0.6;border-radius:2px 2px 0 0;height:70%;"></div>
+                  <div style="flex:1;background:var(--navy);border-radius:2px 2px 0 0;height:100%;"></div>
+                </div>
+                <div style="font-size:10px;color:var(--text3);" id="admin-weekly-summary">সোম থেকে রবি · মোট অভিযোগ</div>
+              </div>
+            </div>
+            <div class="bottom-nav admin-bnav">
+              <div class="bn-item active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><div class="bn-label">Dashboard</div></div>
+              <div class="bn-item" onclick="goTo('s-admin-list')"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><div class="bn-label">Complaints</div></div>
+              <div class="bn-item"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><div class="bn-label">Analytics</div></div>
+              <div class="bn-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><div class="bn-label">Settings</div></div>
+            </div>
+          </div>
+
+          <!-- A3: ADMIN LIST -->
+          <div class="screen" id="s-admin-list" style="background:var(--bg);">
+            <div class="admin-header">
+              <div class="back-btn" onclick="goTo('s-admin-dash')" style="color:rgba(255,255,255,0.7)"><svg viewBox="0 0 24 24" style="stroke:rgba(255,255,255,0.7)"><polyline points="15 18 9 12 15 6"/></svg> ড্যাশবোর্ড</div>
+              <div class="search-bar" style="margin-bottom:10px;">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <div class="search-placeholder">নাম, ট্র্যাকিং ID বা এলাকা...</div>
+              </div>
+              <div class="admin-filter-chips">
+                <div class="afchip active">সব / All</div>
+                <div class="afchip urgent">🚨 জরুরি / Urgent</div>
+                <div class="afchip">নতুন / New</div>
+                <div class="afchip">🛣️ রাস্তা</div>
+                <div class="afchip">💧 পানি</div>
+                <div class="afchip">💡 বিদ্যুৎ</div>
+              </div>
+            </div>
+            <div class="admin-list-body">
+              <div class="alcard urgent" onclick="goTo('s-admin-detail')">
+                <div class="alcard-top"><div class="alcard-cat">🛣️ রাস্তা ও সেতু</div><div class="status-chip chip-urgent">🚨 জরুরি</div></div>
+                <div class="alcard-info">মোহাম্মদ রকিব · বিরগঞ্জ · খামার ইউনিয়ন</div>
+                <div class="alcard-preview">গ্রামের প্রধান রাস্তাটি ৩ মাস ধরে ভাঙা...</div>
+                <div class="alcard-meta"><span class="alcard-time">DJP-2025-00847 · ২ ঘণ্টা আগে</span><span style="font-size:10px;color:var(--text3);">ছবি ১টি 📷</span></div>
+              </div>
+              <div class="alcard">
+                <div class="alcard-top"><div class="alcard-cat">💧 পানি সমস্যা</div><div class="status-chip chip-new">নতুন</div></div>
+                <div class="alcard-info">ফাতেমা বেগম · নবাবগঞ্জ · ঘোড়াঘাট ইউনিয়ন</div>
+                <div class="alcard-preview">টিউবওয়েল নষ্ট হয়ে গেছে, পানি পাচ্ছি না...</div>
+                <div class="alcard-meta"><span class="alcard-time">DJP-2025-00848 · ৪ ঘণ্টা আগে</span></div>
+              </div>
+              <div class="alcard in-progress">
+                <div class="alcard-top"><div class="alcard-cat">💡 বিদ্যুৎ সমস্যা</div><div class="status-chip chip-prog">প্রক্রিয়াধীন</div></div>
+                <div class="alcard-info">আব্দুল করিম · চিরিরবন্দর · কাজলদিঘী</div>
+                <div class="alcard-preview">৩ দিন ধরে বিদ্যুৎ নেই, ট্রান্সফর্মার নষ্ট...</div>
+                <div class="alcard-meta"><span class="alcard-time">DJP-2025-00844 · ৬ ঘণ্টা আগে</span></div>
+              </div>
+              <div class="alcard">
+                <div class="alcard-top"><div class="alcard-cat">🌾 কৃষি সহায়তা</div><div class="status-chip chip-new">নতুন</div></div>
+                <div class="alcard-info">জহির উদ্দিন · খানসামা · পাটিকাবাড়ী</div>
+                <div class="alcard-preview">সেচ পাম্প অকেজো হয়ে গেছে, ফসল শুকিয়ে যাচ্ছে...</div>
+                <div class="alcard-meta"><span class="alcard-time">DJP-2025-00845 · ৮ ঘণ্টা আগে</span></div>
+              </div>
+              <div class="alcard resolved">
+                <div class="alcard-top"><div class="alcard-cat">🏥 স্বাস্থ্যসেবা</div><div class="status-chip chip-done">সমাধান</div></div>
+                <div class="alcard-info">রহিমা খাতুন · পার্বতীপুর · মধ্যপাড়া</div>
+                <div class="alcard-preview">কমিউনিটি ক্লিনিকে ডাক্তার নেই...</div>
+                <div class="alcard-meta"><span class="alcard-time">DJP-2025-00832 · ২ দিন আগে</span></div>
+              </div>
+            </div>
+            <div class="bottom-nav admin-bnav">
+              <div class="bn-item" onclick="goTo('s-admin-dash')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><div class="bn-label">Dashboard</div></div>
+              <div class="bn-item active"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><div class="bn-label">Complaints</div></div>
+              <div class="bn-item"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><div class="bn-label">Analytics</div></div>
+              <div class="bn-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></svg><div class="bn-label">Settings</div></div>
+            </div>
+          </div>
+
+          <!-- A4: ADMIN DETAIL -->
+          <div class="screen" id="s-admin-detail" style="background:var(--bg);">
+            <div class="admin-detail-header">
+              <div class="back-btn" onclick="goTo('s-admin-list')" style="color:rgba(255,255,255,0.7)"><svg viewBox="0 0 24 24" style="stroke:rgba(255,255,255,0.7)"><polyline points="15 18 9 12 15 6"/></svg> তালিকায় ফিরুন</div>
+              <div class="adt-id">DJP-2025-00847 · ১৮ জানুয়ারি ২০২৫ · সকাল ৮:১৪</div>
+              <div class="adt-cat">🛣️ রাস্তা ও সেতু সমস্যা</div>
+              <div style="display:flex;gap:8px;align-items:center;margin-top:8px;"><div class="status-chip chip-urgent">🚨 জরুরি</div><div style="font-size:11px;color:rgba(255,255,255,0.5);">ছবি সংযুক্ত আছে</div></div>
+            </div>
+            <div class="admin-detail-body">
+              <div class="info-card">
+                <div class="info-row">
+                  <div class="info-icon">👤</div>
+                  <div class="info-content"><div class="info-label">অভিযোগকারী</div><div class="info-value">মোহাম্মদ রকিব</div></div>
+                  <button class="call-btn">📞 কল করুন</button>
+                </div>
+                <div class="info-row">
+                  <div class="info-icon">📱</div>
+                  <div class="info-content"><div class="info-label">মোবাইল নম্বর</div><div class="info-value" style="color:var(--navy);">+880 01712345678</div></div>
+                </div>
+                <div class="info-row">
+                  <div class="info-icon">📍</div>
+                  <div class="info-content"><div class="info-label">ঠিকানা</div><div class="info-value">বিরগঞ্জ উপজেলা · খামার ইউনিয়ন · বাহাদুরপুর গ্রাম</div></div>
+                </div>
+              </div>
+              <div class="info-card">
+                <div style="font-size:12px;color:var(--text3);font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.05em;">অভিযোগের বিবরণ</div>
+                <div class="detail-desc">গ্রামের প্রধান রাস্তাটি ৩ মাস ধরে ভাঙা। বৃষ্টিতে পানি জমে যানবাহন চলাচল করতে পারছে না। শিশুরা স্কুলে যেতে পারছে না এবং কৃষিপণ্য বাজারে নিয়ে যাওয়া যাচ্ছে না।</div>
+              </div>
+              <div class="info-card">
+                <div style="font-size:12px;color:var(--text3);font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em;">সংযুক্ত ছবি</div>
+                <div class="detail-photo-strip"><span>🌄</span><span>ছবি ১টি সংযুক্ত · ট্যাপ করে দেখুন</span></div>
+              </div>
+            </div>
+            <div class="admin-action-bar">
+              <button class="btn-action-secondary" onclick="goTo('s-admin-list')">টিমকে দিন</button>
+              <button class="btn-action-primary" onclick="goTo('s-admin-update')">স্ট্যাটাস আপডেট করুন →</button>
+            </div>
+          </div>
+
+          <!-- A5: ADMIN UPDATE -->
+          <div class="screen" id="s-admin-update" style="background:var(--bg);">
+            <div class="form-header navy">
+              <div class="back-btn" onclick="goTo('s-admin-detail')" style="color:rgba(255,255,255,0.7)"><svg viewBox="0 0 24 24" style="stroke:rgba(255,255,255,0.7)"><polyline points="15 18 9 12 15 6"/></svg> ফিরুন</div>
+              <div class="form-title">স্ট্যাটাস আপডেট করুন</div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.6);">DJP-2025-00847 · রাস্তা সমস্যা</div>
+            </div>
+            <div class="update-body">
+              <div class="section-title-sm">নতুন স্ট্যাটাস বেছে নিন:</div>
+              <div class="status-option"><div class="radio-outer"><div class="radio-inner"></div></div><div><div class="status-label">🆕 নতুন</div><div class="status-sublabel">New — not yet reviewed</div></div></div>
+              <div class="status-option selected"><div class="radio-outer"><div class="radio-inner"></div></div><div><div class="status-label" style="color:var(--blue);">🔵 পর্যালোচনাধীন ✓</div><div class="status-sublabel">Under Review</div></div></div>
+              <div class="status-option"><div class="radio-outer"><div class="radio-inner"></div></div><div><div class="status-label">🟡 ব্যবস্থা নেওয়া হচ্ছে</div><div class="status-sublabel">Action in Progress</div></div></div>
+              <div class="status-option" id="resolved-opt"><div class="radio-outer"><div class="radio-inner"></div></div><div><div class="status-label">✅ সমাধান হয়েছে</div><div class="status-sublabel">Resolved</div></div></div>
+              <div class="divider-line"></div>
+              <div class="quick-reply-wrap">
+                <div class="qr-title">দ্রুত উত্তর / Quick Reply</div>
+                <div class="qr-chips">
+                  <div class="qrchip">ব্যবস্থা নেওয়া হচ্ছে</div>
+                  <div class="qrchip">তদন্ত চলছে</div>
+                  <div class="qrchip">বিভাগকে জানানো হয়েছে</div>
+                  <div class="qrchip">সমাধান হয়েছে</div>
+                </div>
+              </div>
+              <div class="field-group">
+                <div class="field-label">নাগরিককে বার্তা পাঠান</div>
+                <textarea class="text-area" style="min-height:70px;" placeholder="নাগরিক এই বার্তাটি দেখতে পাবেন...">আপনার অভিযোগ পেয়েছি। সড়ক ও জনপথ বিভাগকে বিষয়টি জানানো হয়েছে।</textarea>
+              </div>
+              <div class="internal-note-toggle">
+                <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;"><polyline points="6 9 12 15 18 9"/></svg>
+                অভ্যন্তরীণ নোট যোগ করুন (নাগরিক দেখবেন না)
+              </div>
+            </div>
+            <div class="admin-action-bar">
+              <button class="btn-action-secondary" onclick="goTo('s-admin-detail')">বাতিল</button>
+              <button class="btn-action-primary" style="background:var(--green);" onclick="goTo('s-admin-list')">আপডেট করুন ✓</button>
+            </div>
+          </div>
+
+        </div><!-- /screens-wrap -->
+      </div><!-- /phone-inner -->
+    </div><!-- /phone-frame -->
+  </div><!-- /phone-outer -->
+
+  <!-- Navigation Panel -->
+  <div class="nav-panel">
+    <div class="nav-section-title">Citizen Screens</div>
+    <div class="nav-btn active" id="nav-s-splash" onclick="goTo('s-splash')"><div class="nav-btn-num">C1</div><div class="nav-btn-label">Splash Screen<span>Opening brand screen</span></div><div class="nav-active-indicator" id="ni-s-splash"></div></div>
+    <div class="nav-btn" id="nav-s-lang" onclick="goTo('s-lang')"><div class="nav-btn-num">C2</div><div class="nav-btn-label">Language Select<span>বাংলা / English</span></div><div class="nav-active-indicator" id="ni-s-lang" style="display:none"></div></div>
+    <div class="nav-btn" id="nav-s-onboard1" onclick="goTo('s-onboard1')"><div class="nav-btn-num">C3</div><div class="nav-btn-label">Onboarding<span>3-slide intro</span></div><div class="nav-active-indicator" id="ni-s-onboard1" style="display:none"></div></div>
+    <div class="nav-btn" id="nav-s-home" onclick="goTo('s-home')"><div class="nav-btn-num">C6</div><div class="nav-btn-label">Home Screen<span>Main hub + CTA</span></div><div class="nav-active-indicator" id="ni-s-home" style="display:none"></div></div>
+    <div class="nav-btn" id="nav-s-form1" onclick="goTo('s-form1')"><div class="nav-btn-num">C7</div><div class="nav-btn-label">Form: Personal Info<span>Name + Mobile</span></div><div class="nav-active-indicator" id="ni-s-form1" style="display:none"></div></div>
+    <div class="nav-btn" id="nav-s-form2" onclick="goTo('s-form2')"><div class="nav-btn-num">C8</div><div class="nav-btn-label">Form: Location<span>Upazila → Union → Village</span></div><div class="nav-active-indicator" id="ni-s-form2" style="display:none"></div></div>
+    <div class="nav-btn" id="nav-s-form3" onclick="goTo('s-form3')"><div class="nav-btn-num">C9</div><div class="nav-btn-label">Form: Category<span>Icon grid selection</span></div><div class="nav-active-indicator" id="ni-s-form3" style="display:none"></div></div>
+    <div class="nav-btn" id="nav-s-form4" onclick="goTo('s-form4')"><div class="nav-btn-num">C10</div><div class="nav-btn-label">Form: Photo & Details<span>Camera + description</span></div><div class="nav-active-indicator" id="ni-s-form4" style="display:none"></div></div>
+    <div class="nav-btn" id="nav-s-review" onclick="goTo('s-review')"><div class="nav-btn-num">C11</div><div class="nav-btn-label">Review Screen<span>Confirm before submit</span></div><div class="nav-active-indicator" id="ni-s-review" style="display:none"></div></div>
+    <div class="nav-btn" id="nav-s-success" onclick="goTo('s-success')"><div class="nav-btn-num">C12</div><div class="nav-btn-label">Success Screen<span>Tracking ID confirmation</span></div><div class="nav-active-indicator" id="ni-s-success" style="display:none"></div></div>
+    <div class="nav-btn" id="nav-s-history" onclick="goTo('s-history')"><div class="nav-btn-num">C13</div><div class="nav-btn-label">Complaint History<span>My complaints list</span></div><div class="nav-active-indicator" id="ni-s-history" style="display:none"></div></div>
+    <div class="nav-btn" id="nav-s-status-detail" onclick="goTo('s-status-detail')"><div class="nav-btn-num">C14</div><div class="nav-btn-label">Status Detail<span>Timeline + rep response</span></div><div class="nav-active-indicator" id="ni-s-status-detail" style="display:none"></div></div>
+
+    <div class="nav-section-title" style="margin-top:20px;">Admin Screens</div>
+    <div class="nav-btn" id="nav-s-admin-dash" onclick="goTo('s-admin-dash')"><div class="nav-btn-num">A2</div><div class="nav-btn-label">Admin Dashboard<span>Stat cards + recent list</span></div><div class="nav-active-indicator admin" id="ni-s-admin-dash" style="display:none"></div></div>
+    <div class="nav-btn" id="nav-s-admin-list" onclick="goTo('s-admin-list')"><div class="nav-btn-num">A3</div><div class="nav-btn-label">Complaint List<span>Filter + search</span></div><div class="nav-active-indicator admin" id="ni-s-admin-list" style="display:none"></div></div>
+    <div class="nav-btn" id="nav-s-admin-detail" onclick="goTo('s-admin-detail')"><div class="nav-btn-num">A4</div><div class="nav-btn-label">Complaint Detail<span>Full info + actions</span></div><div class="nav-active-indicator admin" id="ni-s-admin-detail" style="display:none"></div></div>
+    <div class="nav-btn" id="nav-s-admin-update" onclick="goTo('s-admin-update')"><div class="nav-btn-num">A5</div><div class="nav-btn-label">Update Status<span>Status + respond</span></div><div class="nav-active-indicator admin" id="ni-s-admin-update" style="display:none"></div></div>
+
+    <div class="instructions">
+      Click any screen name above or tap<br>navigation elements within the phone<br>to navigate between screens.
+    </div>
+  </div>
+</div>
+
+<script src="/supabase-client.js"></script>
+<script>
+const allScreens = ['s-splash','s-lang','s-onboard1','s-onboard2','s-onboard3','s-home','s-form1','s-form2','s-form3','s-form4','s-review','s-success','s-history','s-status-detail','s-admin-dash','s-admin-list','s-admin-detail','s-admin-update'];
+let current = 's-splash';
+let selectedPhotoFile = null;
+const FORM_STORE_KEY = 'ovoijog_citizen_form_v1';
+const formState = JSON.parse(localStorage.getItem(FORM_STORE_KEY) || '{}');
+const LANG_STORE_KEY = 'ovoijog_lang_v1';
+let selectedLang = localStorage.getItem(LANG_STORE_KEY) || 'bn';
+
+const i18n = {
+  bn: {
+    appName: 'অভিযোগ',
+    homeCtaSub: 'অভিযোগ জমা দিন',
+    homeRecent: 'আমার সাম্প্রতিক অভিযোগ',
+    viewAll: 'সব দেখুন →',
+    submitBtn: 'জমা দিন / Submit ✓',
+    submitting: 'পাঠানো হচ্ছে...',
+    historyTitle: 'আমার অভিযোগ',
+    historyFilterAll: 'সব / All',
+    step1Next: 'পরবর্তী / Next →',
+    step2Next: 'পরবর্তী / Next →',
+    step3Next: 'পরবর্তী / Next →',
+    step4Review: 'পর্যালোচনা করুন / Review →',
+    successSub: 'অভিযোগ সফলভাবে জমা হয়েছে',
+    backHome: 'হোমে ফিরুন / Back to Home',
+    langContinue: 'পরবর্তী / Continue',
+    adminDash: 'ড্যাশবোর্ড',
+    adminComplaints: 'অভিযোগ',
+    adminSettings: 'সেটিংস',
+    langTitle: 'আপনার ভাষা বেছে নিন',
+    langSub: 'Choose Your Language',
+    langFooter: 'আপনি পরে সেটিংস থেকে ভাষা পরিবর্তন করতে পারবেন',
+    obSkip: 'এড়িয়ে যান ›',
+    ob1Tag: 'ধাপ ১ / ৩',
+    ob1Title: 'আপনার অভিযোগ সহজেই জানান',
+    ob1Desc: 'ফোন থেকে মাত্র কয়েক মিনিটে আপনার সমস্যা প্রতিনিধির কাছে পৌঁছে দিন।',
+    ob2Tag: 'ধাপ ২ / ৩',
+    ob2Title: 'প্রতিনিধি আপনার কথা শুনবেন',
+    ob2Desc: 'আপনার অভিযোগ সরাসরি দিনাজপুর-৫ এর প্রতিনিধির দপ্তরে পৌঁছে যাবে।',
+    ob3Tag: 'ধাপ ৩ / ৩',
+    ob3Title: 'আপডেট পাবেন আপনার ফোনে',
+    ob3Desc: 'অভিযোগের অগ্রগতি SMS ও অ্যাপে জানানো হবে। আপনার কণ্ঠস্বর গুরুত্বপূর্ণ।',
+    obNext: 'পরবর্তী / Next →',
+    obStart: 'শুরু করুন / Get Started 🚀',
+    adminSearchPlaceholder: 'নাম বা ট্র্যাকিং আইডি / Name or tracking ID',
+    adminSearchBtn: 'খুঁজুন / Search',
+    loadMore: 'আরও দেখুন / Load More'
+  },
+  en: {
+    appName: 'Ovoijog',
+    homeCtaSub: 'Submit a complaint',
+    homeRecent: 'My recent complaints',
+    viewAll: 'View all →',
+    submitBtn: 'Submit',
+    submitting: 'Submitting...',
+    historyTitle: 'My Complaints',
+    historyFilterAll: 'All',
+    step1Next: 'Next →',
+    step2Next: 'Next →',
+    step3Next: 'Next →',
+    step4Review: 'Review →',
+    successSub: 'Complaint submitted successfully',
+    backHome: 'Back to Home',
+    langContinue: 'Continue',
+    adminDash: 'Dashboard',
+    adminComplaints: 'Complaints',
+    adminSettings: 'Settings',
+    langTitle: 'Choose your language',
+    langSub: 'আপনার ভাষা বেছে নিন',
+    langFooter: 'You can change language later from settings',
+    obSkip: 'Skip ›',
+    ob1Tag: 'Step 1 / 3',
+    ob1Title: 'Submit complaints easily',
+    ob1Desc: 'Send your issue to your representative in just a few minutes from your phone.',
+    ob2Tag: 'Step 2 / 3',
+    ob2Title: 'Representative office will review',
+    ob2Desc: 'Your complaint goes directly to the Dinajpur-5 representative office.',
+    ob3Tag: 'Step 3 / 3',
+    ob3Title: 'Get updates on your phone',
+    ob3Desc: 'Progress updates are shared by SMS and app notifications.',
+    obNext: 'Next →',
+    obStart: 'Get Started 🚀',
+    adminSearchPlaceholder: 'Name or tracking ID',
+    adminSearchBtn: 'Search',
+    loadMore: 'Load More'
+  }
+};
+
+function setText(selector, text) {
+  const el = document.querySelector(selector);
+  if (el) el.textContent = text;
+}
+
+function setPlaceholder(selector, text) {
+  const el = document.querySelector(selector);
+  if (el) el.placeholder = text;
+}
+
+function applyLanguage(lang) {
+  selectedLang = lang === 'en' ? 'en' : 'bn';
+  localStorage.setItem(LANG_STORE_KEY, selectedLang);
+  document.documentElement.lang = selectedLang;
+  const dict = i18n[selectedLang];
+  setText('#s-home .home-logo', dict.appName);
+  setText('#s-home .cta-sub', dict.homeCtaSub);
+  const secHead = document.querySelector('#s-home .section-head');
+  const viewAllLink = secHead?.querySelector('a');
+  if (secHead && secHead.childNodes[0]) secHead.childNodes[0].nodeValue = `${dict.homeRecent} `;
+  if (viewAllLink) viewAllLink.textContent = dict.viewAll;
+  setText('#submit-complaint-btn', dict.submitBtn);
+  setText('#btn-step1-next', dict.step1Next);
+  setText('#btn-step2-next', dict.step2Next);
+  setText('#btn-step3-next', dict.step3Next);
+  setText('#btn-step4-review', dict.step4Review);
+  setText('#s-success .success-sub', dict.successSub);
+  setText('#s-success .success-footer .btn-primary', dict.backHome);
+  setText('#s-history .history-title', dict.historyTitle);
+  setText('#s-history .fchip.active', dict.historyFilterAll);
+  setText('#s-lang .lang-header-title', dict.langTitle);
+  setText('#s-lang .lang-header-sub', dict.langSub);
+  setText('#s-lang .lang-footer', dict.langFooter);
+  setText('#s-lang .btn-primary', dict.langContinue);
+  setText('#s-onboard1 .ob-skip', dict.obSkip);
+  setText('#s-onboard2 .ob-skip', dict.obSkip);
+  setText('#s-onboard1 .ob-tag', dict.ob1Tag);
+  setText('#s-onboard1 .ob-title', dict.ob1Title);
+  setText('#s-onboard1 .ob-desc', dict.ob1Desc);
+  setText('#s-onboard2 .ob-tag', dict.ob2Tag);
+  setText('#s-onboard2 .ob-title', dict.ob2Title);
+  setText('#s-onboard2 .ob-desc', dict.ob2Desc);
+  setText('#s-onboard3 .ob-tag', dict.ob3Tag);
+  setText('#s-onboard3 .ob-title', dict.ob3Title);
+  setText('#s-onboard3 .ob-desc', dict.ob3Desc);
+  setText('#s-onboard1 .ob-btn-row .btn-primary', dict.obNext);
+  setText('#s-onboard2 .ob-btn-row .btn-primary', dict.obNext);
+  setText('#s-onboard3 .ob-btn-row .btn-primary', dict.obStart);
+  const adminNavs = document.querySelectorAll('#s-admin-dash .bn-label, #s-admin-list .bn-label');
+  if (adminNavs[0]) adminNavs[0].textContent = dict.adminDash;
+  if (adminNavs[1]) adminNavs[1].textContent = dict.adminComplaints;
+  if (adminNavs[3]) adminNavs[3].textContent = dict.adminSettings;
+  if (adminNavs[4]) adminNavs[4].textContent = dict.adminDash;
+  if (adminNavs[5]) adminNavs[5].textContent = dict.adminComplaints;
+  if (adminNavs[7]) adminNavs[7].textContent = dict.adminSettings;
+  setPlaceholder('#admin-search-input', dict.adminSearchPlaceholder);
+  setText('#admin-search-btn', dict.adminSearchBtn);
+  setText('#admin-load-more-btn', dict.loadMore);
+}
+
+function saveFormState() {
+  localStorage.setItem(FORM_STORE_KEY, JSON.stringify(formState));
+}
+
+function normalizeMobileInput(raw) {
+  const value = String(raw || '').trim().replace(/[^\d]/g, '');
+  if (!value) return '';
+  if (value.length === 11 && value.startsWith('01')) return value;
+  if (value.length === 13 && value.startsWith('880')) return `0${value.slice(3)}`;
+  if (value.length > 11) {
+    const tail = value.slice(-11);
+    if (tail.startsWith('01')) return tail;
+  }
+  return value;
+}
+
+function goTo(id) {
+  if (id === current) return;
+  const prev = document.getElementById(current);
+  const next = document.getElementById(id);
+  if (!next) return;
+  prev.classList.add('prev');
+  prev.classList.remove('active');
+  next.classList.remove('prev');
+  next.classList.add('active');
+  setTimeout(() => { prev.classList.remove('prev'); }, 400);
+  const prevNav = document.getElementById('nav-' + current);
+  const nextNav = document.getElementById('nav-' + id);
+  const prevNi = document.getElementById('ni-' + current);
+  const nextNi = document.getElementById('ni-' + id);
+  if (prevNav) prevNav.classList.remove('active','admin-active');
+  if (prevNi) prevNi.style.display = 'none';
+  if (nextNav) {
+    nextNav.classList.add('active');
+    if (['s-admin-dash','s-admin-list','s-admin-detail','s-admin-update'].includes(id)) nextNav.classList.add('admin-active');
+  }
+  if (nextNi) nextNi.style.display = 'block';
+  current = id;
+  if (id === 's-review') renderReviewFromState();
+  if (id === 's-history') loadMyComplaintsFromApi();
+}
+
+function selectLang(lang) {
+  document.getElementById('lc-bn').classList.toggle('active', lang === 'bn');
+  document.getElementById('lc-en').classList.toggle('active', lang === 'en');
+  applyLanguage(lang);
+}
+
+function selectCat(el) {
+  document.querySelectorAll('#cat-grid .cat-item').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  const catMap = {
+    'রাস্তা/সেতু': 'road',
+    'পানি সমস্যা': 'water',
+    'বিদ্যুৎ': 'electricity',
+    'কৃষি সহায়তা': 'agriculture',
+    'শিক্ষা': 'education',
+    'স্বাস্থ্যসেবা': 'health',
+    'নিরাপত্তা': 'security',
+    'অন্যান্য': 'other'
+  };
+  const label = el.querySelector('.cat-item-name')?.textContent?.trim() || '';
+  formState.category = catMap[label] || 'other';
+  saveFormState();
+}
+
+function setMode(mode, evt) {
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  if (evt && evt.target) evt.target.classList.add('active');
+  else if (mode === 'admin') document.querySelectorAll('.mode-btn')[1]?.classList.add('active');
+  else document.querySelectorAll('.mode-btn')[0]?.classList.add('active');
+  if (mode === 'admin') enterAdminMode();
+  else goTo('s-home');
+}
+
+function hasApi() {
+  return typeof window !== 'undefined' && window.OvoijogSupabase;
+}
+
+function showToast(message) {
+  let toast = document.getElementById('app-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'app-toast';
+    toast.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10000;background:#1c1c1e;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;display:none;max-width:90vw;text-align:center;';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.style.display = 'block';
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => { toast.style.display = 'none'; }, 2200);
+}
+
+function hydrateFormFromStorage() {
+  const name = document.getElementById('citizen-name');
+  const mobile = document.getElementById('citizen-mobile');
+  const upazila = document.getElementById('citizen-upazila');
+  const unionEl = document.getElementById('citizen-union');
+  const village = document.getElementById('citizen-village');
+  const description = document.getElementById('citizen-description');
+  if (name) name.value = formState.name || '';
+  if (mobile) mobile.value = formState.mobile || '+880 ';
+  if (upazila && formState.upazila) upazila.value = formState.upazila;
+  if (unionEl && formState.union_name) unionEl.value = formState.union_name;
+  if (village) village.value = formState.village || '';
+  if (description) description.value = formState.description || '';
+}
+
+function renderReviewFromState() {
+  const reviewCards = document.querySelectorAll('#s-review .review-card');
+  if (reviewCards[0]) {
+    reviewCards[0].querySelector('.review-val').textContent = formState.name || 'নাম নেই / No name';
+    reviewCards[0].querySelector('.review-sub').textContent = `📱 ${formState.mobile || 'মোবাইল নেই / No mobile'}`;
+  }
+  if (reviewCards[1]) {
+    reviewCards[1].querySelector('.review-val').textContent = formState.upazila || 'উপজেলা নেই / No upazila';
+    reviewCards[1].querySelector('.review-sub').textContent = `${formState.union_name || '-'} · ${formState.village || '-'}`;
+  }
+  if (reviewCards[2]) reviewCards[2].querySelector('.review-val').textContent = `বিষয় / Category: ${formState.category || 'other'}`;
+  if (reviewCards[3]) {
+    reviewCards[3].querySelector('.review-val').textContent = formState.description || 'বিবরণ নেই / No description';
+    const txt = reviewCards[3].querySelector('div[style*="font-size:12px"]');
+    if (txt) txt.textContent = selectedPhotoFile ? '১টি ছবি সংযুক্ত / 1 photo attached' : 'কোনো ছবি নেই / No photo';
+  }
+}
+
+function updatePendingBadge(count) {
+  const badge = document.getElementById('pending-badge');
+  const countEl = document.getElementById('pending-count');
+  if (!badge || !countEl) return;
+  countEl.textContent = String(count || 0);
+  badge.style.display = count > 0 ? 'block' : 'none';
+}
+
+async function loadHomeRecentComplaints() {
+  if (!hasApi() || !formState.mobile) return;
+  const res = await window.OvoijogSupabase.getComplaintsByMobile(formState.mobile.trim());
+  if (res.error) return;
+  const scroll = document.querySelector('#s-home .home-scroll');
+  const sectionHead = scroll?.querySelector('.section-head');
+  if (!scroll || !sectionHead) return;
+  scroll.querySelectorAll('.complaint-card.dynamic-recent').forEach((el) => el.remove());
+  const items = (res.data || []).slice(0, 3);
+  const html = items.map((c) => `
+    <div class="complaint-card dynamic-recent" onclick="openComplaintDetailByTracking('${c.tracking_id}')">
+      <div class="cc-icon-wrap">${categoryEmoji(c.category)}</div>
+      <div class="cc-body">
+        <div class="cc-cat">${c.category} · ${c.upazila}</div>
+        <div class="cc-desc">${(c.description || '').slice(0, 40) || '-'}</div>
+        <div class="cc-meta">${relativeTime(c.created_at)} · ${c.tracking_id}</div>
+      </div>
+      <div class="status-chip chip-prog">${statusLabelBn(c.status)}</div>
+    </div>
+  `).join('');
+  sectionHead.insertAdjacentHTML('afterend', html);
+}
+
+async function queueOfflineComplaint(formPayload) {
+  if (navigator.serviceWorker?.controller) {
+    navigator.serviceWorker.controller.postMessage({
+      type: 'QUEUE_COMPLAINT',
+      payload: {
+        url: 'https://ihzjdpjwgnhokququmwk.supabase.co/rest/v1/complaints',
+        options: {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            apikey: 'sb_publishable_tr9cAMiBiMxMdJnzNKAV5A_fEiOSgDF',
+            Authorization: 'Bearer sb_publishable_tr9cAMiBiMxMdJnzNKAV5A_fEiOSgDF',
+            Prefer: 'return=representation'
+          },
+          body: JSON.stringify(formPayload)
+        }
+      }
+    });
+  }
+}
+
+async function submitComplaintFlow() {
+  if (!hasApi()) {
+    showToast('সার্ভার সংযোগ প্রস্তুত নয় / Service not ready');
+    return;
+  }
+  const btn = document.getElementById('submit-complaint-btn');
+  if (!btn) return;
+  try {
+    btn.disabled = true;
+    btn.textContent = i18n[selectedLang].submitting;
+    const payload = {
+      name: formState.name || '',
+      mobile: formState.mobile || '',
+      upazila: formState.upazila || '',
+      union_name: formState.union_name || '',
+      village: formState.village || '',
+      category: formState.category || 'other',
+      description: formState.description || ''
+    };
+    const result = await window.OvoijogSupabase.submitComplaint(payload, selectedPhotoFile);
+    if (result.error) {
+      if (!navigator.onLine) {
+        await queueOfflineComplaint(payload);
+        showToast('ইন্টারনেট নেই — সংযোগ হলে পাঠানো হবে');
+      } else {
+        showToast('সমস্যা হয়েছে, আবার চেষ্টা করুন');
+      }
+    } else {
+      const trackingEl = document.querySelector('#s-success .tracking-id');
+      if (trackingEl) trackingEl.textContent = result.data?.tracking_id || 'N/A';
+      goTo('s-success');
+    }
+  } catch (e) {
+    showToast('অ্যাপ ত্রুটি হয়েছে / App error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = i18n[selectedLang].submitBtn;
+  }
+}
+
+async function loadMyComplaintsFromApi() {
+  if (!hasApi()) return;
+  if (!formState.mobile) return;
+  const res = await window.OvoijogSupabase.getComplaintsByMobile(formState.mobile.trim());
+  if (res.error) return;
+  const list = document.querySelector('#s-history .history-list');
+  if (!list) return;
+  if (!res.data.length) {
+    list.innerHTML = '<div class="hcard"><div class="hcard-desc">কোনো অভিযোগ পাওয়া যায়নি / No complaints found</div></div>';
+    return;
+  }
+  list.innerHTML = res.data.map((c) => `
+    <div class="hcard" onclick="openComplaintDetailByTracking('${c.tracking_id}')">
+      <div class="hcard-top"><div><div class="hcard-cat">${c.category}</div><div class="hcard-desc">${(c.description || '').slice(0, 60)}</div></div><div class="status-chip chip-new">${c.status}</div></div>
+      <div class="hcard-meta"><span>${new Date(c.created_at).toLocaleDateString('bn-BD')}</span> <span class="hcard-id">${c.tracking_id}</span></div>
+    </div>
+  `).join('');
+  const allFilter = document.querySelector('#s-history .fchip.active');
+  if (allFilter) allFilter.textContent = selectedLang === 'en' ? `All (${res.data.length})` : `সব (${res.data.length})`;
+  loadHomeRecentComplaints();
+}
+
+async function openComplaintDetailByTracking(trackingId) {
+  if (!hasApi()) return;
+  const res = await window.OvoijogSupabase.getComplaintByTrackingId(trackingId);
+  if (res.error || !res.data) return;
+  const c = res.data;
+  const idEl = document.querySelector('#s-status-detail .detail-tracking');
+  const catEl = document.querySelector('#s-status-detail .detail-cat');
+  const statusEl = document.querySelector('#s-status-detail .status-chip');
+  const descEl = document.querySelector('#s-status-detail .detail-section-card .dsec-value');
+  if (idEl) idEl.textContent = `${c.tracking_id} · ${new Date(c.created_at).toLocaleString('bn-BD')}`;
+  if (catEl) catEl.textContent = c.category;
+  if (statusEl) statusEl.textContent = c.status;
+  if (descEl) descEl.textContent = c.description || 'বিবরণ নেই';
+  goTo('s-status-detail');
+}
+
+function wireCitizenFlow() {
+  hydrateFormFromStorage();
+  const btn1 = document.getElementById('btn-step1-next');
+  const btn2 = document.getElementById('btn-step2-next');
+  const btn3 = document.getElementById('btn-step3-next');
+  const btn4 = document.getElementById('btn-step4-review');
+  const submitBtn = document.getElementById('submit-complaint-btn');
+  const cameraBtn = document.getElementById('photo-camera-btn');
+  const galleryBtn = document.getElementById('photo-gallery-btn');
+  const cameraInput = document.getElementById('citizen-photo-camera');
+  const galleryInput = document.getElementById('citizen-photo-gallery');
+  const desc = document.getElementById('citizen-description');
+  if (btn1) btn1.onclick = () => {
+    formState.name = document.getElementById('citizen-name')?.value || '';
+    formState.mobile = normalizeMobileInput(document.getElementById('citizen-mobile')?.value || '');
+    const mobileEl = document.getElementById('citizen-mobile');
+    if (mobileEl && formState.mobile) mobileEl.value = formState.mobile;
+    saveFormState();
+    goTo('s-form2');
+  };
+  if (btn2) btn2.onclick = () => {
+    formState.upazila = document.getElementById('citizen-upazila')?.value || '';
+    formState.union_name = document.getElementById('citizen-union')?.value || '';
+    formState.village = document.getElementById('citizen-village')?.value || '';
+    saveFormState();
+    goTo('s-form3');
+  };
+  if (btn3) btn3.onclick = () => goTo('s-form4');
+  if (btn4) btn4.onclick = () => {
+    formState.description = desc?.value || '';
+    saveFormState();
+    goTo('s-review');
+  };
+  if (submitBtn) submitBtn.onclick = submitComplaintFlow;
+  if (cameraBtn) cameraBtn.onclick = () => cameraInput?.click();
+  if (galleryBtn) galleryBtn.onclick = () => galleryInput?.click();
+  const onPhotoSelected = (file) => {
+    selectedPhotoFile = file || null;
+    const hint = document.querySelector('.photo-hint2');
+    if (hint && selectedPhotoFile) hint.textContent = `${selectedPhotoFile.name} selected`;
+    if (hint && !selectedPhotoFile) hint.textContent = selectedLang === 'en' ? 'Tap Camera or Gallery above' : 'উপরে ক্যামেরা বা গ্যালারি চাপুন';
+  };
+  if (cameraInput) cameraInput.addEventListener('change', (e) => onPhotoSelected(e.target.files?.[0]));
+  if (galleryInput) galleryInput.addEventListener('change', (e) => onPhotoSelected(e.target.files?.[0]));
+}
+
+let adminSession = { user: null, selectedComplaint: null, listLimit: 20, listOffset: 0, listStatus: 'all', listSearch: '' };
+
+function ensureAdminLoginModal() {
+  let modal = document.getElementById('admin-login-modal');
+  if (modal) return modal;
+  modal = document.createElement('div');
+  modal.id = 'admin-login-modal';
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;';
+  modal.innerHTML = `
+    <div style="width:100%;max-width:420px;background:#fff;border-radius:14px;padding:16px;">
+      <div style="font-size:20px;font-weight:700;color:#1B3A6B;margin-bottom:8px;">অভিযোগ Admin Login</div>
+      <div style="font-size:14px;color:#444;margin-bottom:10px;">ইমেইল / Email</div>
+      <input id="admin-login-email" style="width:100%;min-height:48px;border:1px solid #c9d3e7;border-radius:10px;padding:10px;margin-bottom:10px;" />
+      <div style="font-size:14px;color:#444;margin-bottom:10px;">পাসওয়ার্ড / Password</div>
+      <input id="admin-login-password" type="password" style="width:100%;min-height:48px;border:1px solid #c9d3e7;border-radius:10px;padding:10px;margin-bottom:10px;" />
+      <div id="admin-login-error" style="min-height:20px;color:#b10000;font-size:14px;margin-bottom:10px;"></div>
+      <div style="display:flex;gap:8px;">
+        <button id="admin-login-cancel" style="flex:1;min-height:48px;border-radius:10px;border:1px solid #1B3A6B;background:#fff;color:#1B3A6B;">বাতিল / Cancel</button>
+        <button id="admin-login-submit" style="flex:1;min-height:48px;border-radius:10px;border:none;background:#1B3A6B;color:#fff;">লগইন / Login</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+  return modal;
+}
+
+function requestAdminCredentials() {
+  return new Promise((resolve) => {
+    const modal = ensureAdminLoginModal();
+    const emailEl = modal.querySelector('#admin-login-email');
+    const passEl = modal.querySelector('#admin-login-password');
+    const errEl = modal.querySelector('#admin-login-error');
+    const cancelBtn = modal.querySelector('#admin-login-cancel');
+    const submitBtn = modal.querySelector('#admin-login-submit');
+    modal.style.display = 'flex';
+    errEl.textContent = '';
+    emailEl.value = '';
+    passEl.value = '';
+
+    const cleanup = () => {
+      cancelBtn.onclick = null;
+      submitBtn.onclick = null;
+      modal.style.display = 'none';
+    };
+    cancelBtn.onclick = () => {
+      cleanup();
+      resolve(null);
+    };
+    submitBtn.onclick = () => {
+      const email = emailEl.value.trim();
+      const password = passEl.value;
+      if (!email || !password) {
+        errEl.textContent = 'ইমেইল ও পাসওয়ার্ড দিন / Enter email and password';
+        return;
+      }
+      cleanup();
+      resolve({ email, password });
+    };
+  });
+}
+
+function statusLabelBn(status) {
+  const map = selectedLang === 'en'
+    ? { new: 'New', under_review: 'Under Review', action_taken: 'In Progress', resolved: 'Resolved' }
+    : { new: 'নতুন', under_review: 'পর্যালোচনাধীন', action_taken: 'ব্যবস্থা নেওয়া হচ্ছে', resolved: 'সমাধান' };
+  return map[status] || status;
+}
+
+function categoryEmoji(cat) {
+  const map = { road: '🛣️', water: '💧', electricity: '💡', agriculture: '🌾', education: '🏫', health: '🏥', security: '🛡️', other: '⚙️' };
+  return map[cat] || '📝';
+}
+
+function relativeTime(dateStr) {
+  const diffMs = Date.now() - new Date(dateStr).getTime();
+  const h = Math.floor(diffMs / (1000 * 60 * 60));
+  if (selectedLang === 'en') {
+    if (h < 1) return 'Just now';
+    if (h < 24) return `${h} hours ago`;
+    return `${Math.floor(h / 24)} days ago`;
+  }
+  if (h < 1) return 'এইমাত্র';
+  if (h < 24) return `${h} ঘণ্টা আগে`;
+  return `${Math.floor(h / 24)} দিন আগে`;
+}
+
+function getAdminStatElements() {
+  const nums = document.querySelectorAll('#s-admin-dash .stat-num');
+  return { newEl: nums[0], urgentEl: nums[1], progressEl: nums[2], resolvedEl: nums[3] };
+}
+
+async function ensureAdminAuth() {
+  if (!hasApi()) return false;
+  const currentUser = await window.OvoijogSupabase.getCurrentUser();
+  if (currentUser.data) {
+    adminSession.user = currentUser.data;
+    return true;
+  }
+  const credentials = await requestAdminCredentials();
+  if (!credentials) return false;
+  const login = await window.OvoijogSupabase.signInAdmin(credentials.email, credentials.password);
+  if (login.error) {
+    showToast('লগইন ব্যর্থ হয়েছে / Login failed');
+    return ensureAdminAuth();
+  }
+  adminSession.user = login.data?.user || null;
+  return true;
+}
+
+async function enterAdminMode() {
+  try {
+    const ok = await ensureAdminAuth();
+    if (!ok) return goTo('s-home');
+    goTo('s-admin-dash');
+    await loadAdminDashboard();
+    await loadAdminList(true);
+  } catch (e) {
+    showToast('অ্যাডমিন লোড ব্যর্থ হয়েছে / Admin load failed');
+    goTo('s-home');
+  }
+}
+
+async function loadAdminDashboard() {
+  if (!hasApi()) return;
+  const stats = await window.OvoijogSupabase.getComplaintStats();
+  if (!stats.error && stats.data) {
+    const els = getAdminStatElements();
+    if (els.newEl) els.newEl.textContent = String(stats.data.new || 0);
+    if (els.urgentEl) els.urgentEl.textContent = String(stats.data.urgent || 0);
+    if (els.progressEl) els.progressEl.textContent = String((stats.data.under_review || 0) + (stats.data.action_taken || 0));
+    if (els.resolvedEl) els.resolvedEl.textContent = String(stats.data.resolved || 0);
+  }
+  const recent = await window.OvoijogSupabase.getAllComplaints({ limit: 5, offset: 0 });
+  const weeklySummary = document.getElementById('admin-weekly-summary');
+  if (weeklySummary) {
+    weeklySummary.textContent = selectedLang === 'en'
+      ? `Last 7 days · Total ${recent.count || (recent.data || []).length} complaints`
+      : `শেষ ৭ দিন · মোট ${(recent.count || (recent.data || []).length)} অভিযোগ`;
+  }
+  const scroll = document.querySelector('#s-admin-dash .admin-scroll');
+  const head = scroll?.querySelector('.admin-section-head');
+  if (!scroll || !head) return;
+  scroll.querySelectorAll('.admin-complaint-row').forEach((el) => el.remove());
+  const rowsHtml = (recent.data || []).map((c) => `
+    <div class="admin-complaint-row" data-tracking-id="${c.tracking_id}">
+      <div class="acr-top"><div class="acr-cat">${categoryEmoji(c.category)} ${statusLabelBn(c.category)} · ${c.upazila}</div><div class="status-chip chip-new">${statusLabelBn(c.status)}</div></div>
+      <div class="acr-area">${c.name} · ${c.union_name}</div>
+      <div class="acr-time">${relativeTime(c.created_at)}</div>
+    </div>
+  `).join('');
+  head.insertAdjacentHTML('afterend', rowsHtml || '<div class="admin-complaint-row">No complaints</div>');
+  scroll.querySelectorAll('.admin-complaint-row[data-tracking-id]').forEach((row) => {
+    row.onclick = () => openComplaintDetailByTracking(row.getAttribute('data-tracking-id'));
+  });
+}
+
+async function loadAdminList(reset) {
+  if (!hasApi()) return;
+  if (reset) adminSession.listOffset = 0;
+  const listBody = document.querySelector('#s-admin-list .admin-list-body');
+  if (!listBody) return;
+  const res = await window.OvoijogSupabase.getAllComplaints({
+    status: adminSession.listStatus,
+    search: adminSession.listSearch,
+    limit: adminSession.listLimit,
+    offset: adminSession.listOffset
+  });
+  if (res.error) return;
+  const html = (res.data || []).map((c) => `
+    <div class="alcard ${c.status === 'resolved' ? 'resolved' : c.status === 'under_review' ? 'in-progress' : ''}" data-tracking-id="${c.tracking_id}">
+      <div class="alcard-top"><div class="alcard-cat">${categoryEmoji(c.category)} ${statusLabelBn(c.category)}</div><div class="status-chip chip-new">${statusLabelBn(c.status)}</div></div>
+      <div class="alcard-info">${c.name} · ${c.upazila} · ${c.union_name}</div>
+      <div class="alcard-preview">${(c.description || '').slice(0, 70)}</div>
+      <div class="alcard-meta"><span class="alcard-time">${c.tracking_id} · ${relativeTime(c.created_at)}</span></div>
+    </div>
+  `).join('');
+  if (reset) listBody.innerHTML = html;
+  else listBody.insertAdjacentHTML('beforeend', html);
+  listBody.querySelectorAll('[data-tracking-id]').forEach((el) => {
+    el.onclick = async () => {
+      const trackingId = el.getAttribute('data-tracking-id');
+      const q = await window.OvoijogSupabase.getComplaintByTrackingId(trackingId);
+      if (q.data) openAdminComplaintDetail(q.data);
+    };
+  });
+  adminSession.listOffset += adminSession.listLimit;
+}
+
+function openAdminComplaintDetail(c) {
+  adminSession.selectedComplaint = c;
+  const id = document.querySelector('#s-admin-detail .adt-id');
+  const cat = document.querySelector('#s-admin-detail .adt-cat');
+  const chip = document.querySelector('#s-admin-detail .status-chip');
+  const infoValues = document.querySelectorAll('#s-admin-detail .info-value');
+  const desc = document.querySelector('#s-admin-detail .detail-desc');
+  const photo = document.querySelector('#s-admin-detail .detail-photo-strip');
+  if (id) id.textContent = `${c.tracking_id} · ${new Date(c.created_at).toLocaleString('bn-BD')}`;
+  if (cat) cat.textContent = `${categoryEmoji(c.category)} ${statusLabelBn(c.category)}`;
+  if (chip) chip.textContent = statusLabelBn(c.status);
+  if (infoValues[0]) infoValues[0].textContent = c.name;
+  if (infoValues[1]) infoValues[1].textContent = c.mobile;
+  if (infoValues[2]) infoValues[2].textContent = `${c.upazila} · ${c.union_name} · ${c.village}`;
+  if (desc) desc.textContent = c.description || 'বিবরণ নেই';
+  if (photo) photo.innerHTML = c.photo_url ? `<a href="${c.photo_url}" target="_blank">📷 ছবি দেখুন / View Photo</a>` : 'ছবি নেই / No photo';
+  const callBtn = document.querySelector('#s-admin-detail .call-btn');
+  if (callBtn) callBtn.onclick = () => { window.location.href = `tel:${c.mobile}`; };
+  goTo('s-admin-detail');
+}
+
+function getSelectedAdminStatus() {
+  const options = document.querySelectorAll('#s-admin-update .status-option');
+  const statuses = ['new', 'under_review', 'action_taken', 'resolved'];
+  let index = 1;
+  options.forEach((opt, i) => {
+    if (opt.classList.contains('selected') || opt.classList.contains('selected-green')) index = i;
+  });
+  return statuses[index] || 'under_review';
+}
+
+async function saveAdminUpdate() {
+  if (!hasApi()) return;
+  if (!adminSession.selectedComplaint) return;
+  const citizenMsg = document.querySelector('#s-admin-update .text-area')?.value || '';
+  const internalNote = window.prompt('অভ্যন্তরীণ নোট / Internal note (optional)') || '';
+  const status = getSelectedAdminStatus();
+  const updated = await window.OvoijogSupabase.updateComplaintStatus(adminSession.selectedComplaint.id, status, citizenMsg, internalNote);
+  if (updated.error) return showToast('আপডেট ব্যর্থ হয়েছে / Update failed');
+  adminSession.selectedComplaint = updated.data;
+  openAdminComplaintDetail(updated.data);
+  await loadAdminDashboard();
+  await loadAdminList(true);
+}
+
+function wireAdminFlow() {
+  const statCards = document.querySelectorAll('#s-admin-dash .stat-card');
+  if (statCards[0]) statCards[0].onclick = async () => { adminSession.listStatus = 'new'; goTo('s-admin-list'); await loadAdminList(true); };
+  if (statCards[1]) statCards[1].onclick = async () => { adminSession.listStatus = 'new'; goTo('s-admin-list'); await loadAdminList(true); };
+  if (statCards[2]) statCards[2].onclick = async () => { adminSession.listStatus = 'under_review'; goTo('s-admin-list'); await loadAdminList(true); };
+  if (statCards[3]) statCards[3].onclick = async () => { adminSession.listStatus = 'resolved'; goTo('s-admin-list'); await loadAdminList(true); };
+  const chips = document.querySelectorAll('#s-admin-list .afchip');
+  if (chips[0]) chips[0].onclick = async () => { adminSession.listStatus = 'all'; await loadAdminList(true); };
+  if (chips[1]) chips[1].onclick = async () => { adminSession.listStatus = 'new'; await loadAdminList(true); };
+  if (chips[2]) chips[2].onclick = async () => { adminSession.listStatus = 'new'; await loadAdminList(true); };
+  const listHeader = document.querySelector('#s-admin-list .admin-header');
+  if (listHeader && !document.getElementById('admin-search-input')) {
+    const searchWrap = document.createElement('div');
+    searchWrap.style.cssText = 'padding:8px 0;';
+    searchWrap.innerHTML = `
+      <input id="admin-search-input" placeholder="নাম বা ট্র্যাকিং আইডি / Name or tracking ID" style="width:100%;min-height:48px;border:1px solid rgba(255,255,255,0.4);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,0.18);color:#fff;" />
+      <button id="admin-search-btn" style="margin-top:8px;width:100%;min-height:48px;border:none;border-radius:10px;background:#fff;color:#1B3A6B;font-weight:700;">খুঁজুন / Search</button>
+    `;
+    listHeader.appendChild(searchWrap);
+    const searchBtn = searchWrap.querySelector('#admin-search-btn');
+    const searchInput = searchWrap.querySelector('#admin-search-input');
+    if (searchBtn && searchInput) {
+      searchBtn.onclick = async () => {
+        adminSession.listSearch = searchInput.value.trim();
+        await loadAdminList(true);
+      };
+      searchInput.addEventListener('keydown', async (e) => {
+        if (e.key === 'Enter') {
+          adminSession.listSearch = searchInput.value.trim();
+          await loadAdminList(true);
+        }
+      });
+    }
+  }
+  const listBody = document.querySelector('#s-admin-list .admin-list-body');
+  if (listBody && !document.getElementById('admin-load-more-btn')) {
+    const loadMore = document.createElement('button');
+    loadMore.id = 'admin-load-more-btn';
+    loadMore.textContent = i18n[selectedLang].loadMore;
+    loadMore.style.cssText = 'width:100%;min-height:48px;border-radius:10px;border:none;background:#1B3A6B;color:#fff;margin-top:8px;';
+    loadMore.onclick = async () => { await loadAdminList(false); };
+    listBody.after(loadMore);
+  }
+  const updateBtn = document.querySelector('#s-admin-update .btn-action-primary');
+  const cancelBtn = document.querySelector('#s-admin-update .btn-action-secondary');
+  if (updateBtn) updateBtn.onclick = saveAdminUpdate;
+  if (cancelBtn) cancelBtn.onclick = () => goTo('s-admin-detail');
+  const statusOptions = document.querySelectorAll('#s-admin-update .status-option');
+  statusOptions.forEach((opt, idx) => {
+    opt.onclick = () => {
+      statusOptions.forEach((o) => o.classList.remove('selected', 'selected-green'));
+      if (idx === 3) opt.classList.add('selected-green');
+      else opt.classList.add('selected');
+    };
+  });
+  document.querySelectorAll('#s-admin-update .qrchip').forEach((chip) => {
+    chip.onclick = () => {
+      const textarea = document.querySelector('#s-admin-update .text-area');
+      if (textarea) textarea.value = chip.textContent;
+    };
+  });
+  const logoutIcon = document.querySelector('#s-admin-dash .ticon');
+  if (logoutIcon) {
+    logoutIcon.onclick = async () => {
+      await window.OvoijogSupabase.signOut();
+      adminSession.user = null;
+      goTo('s-home');
+    };
+  }
+}
+
+wireCitizenFlow();
+wireAdminFlow();
+applyLanguage(selectedLang);
+loadHomeRecentComplaints();
+setTimeout(() => { if (current === 's-splash') goTo('s-lang'); }, 3000);
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js');
+  navigator.serviceWorker.ready.then((reg) => {
+    if (reg.active) reg.active.postMessage({ type: 'GET_PENDING_COUNT' });
+  });
+  navigator.serviceWorker.addEventListener('message', (event) => {
+    if (event.data?.type === 'PENDING_COUNT') updatePendingBadge(event.data.count || 0);
+  });
+  window.addEventListener('online', () => navigator.serviceWorker.controller?.postMessage({ type: 'SYNC_PENDING' }));
+}
+</script>
+</body>
+</html>

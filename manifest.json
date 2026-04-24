@@ -1,0 +1,14 @@
+{
+  "name": "অভিযোগ — Ovoijog",
+  "short_name": "অভিযোগ",
+  "description": "দিনাজপুর-৫ অভিযোগ প্রদান সেবা",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#1B6B3A",
+  "background_color": "#1B6B3A",
+  "lang": "bn",
+  "icons": [],
+  "screenshots": [],
+  "categories": ["government", "utilities"]
+}

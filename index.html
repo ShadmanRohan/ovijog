@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>অভিযোগ / Ovoijog</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1B6B3A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="অভিযোগ">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <meta http-equiv="refresh" content="0; url=/ovoijog_ui.html">
+</head>
+<body>
+  <p>লোড হচ্ছে... / Loading...</p>
+  <script src="/supabase-client.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js");
+    }
+    window.location.replace("/ovoijog_ui.html");
+  </script>
+</body>
+</html>
